@@ -76,6 +76,7 @@
               Registra tu solicitud o abre un correo directo hacia nuestra bandeja oficial.
             </p>
             <form id="corp-contact-form" style="display:flex;flex-direction:column;gap:14px;">
+              <input type="text" id="cf-hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="field-row">
                 <div class="field">
                   <label class="label" for="cf-name">Nombre o empresa</label>
@@ -129,8 +130,8 @@
               <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:16px;">
                 Recibe avisos puntuales de lanzamientos y nuevas versiones.
               </p>
-              <form action="https://campaigns.insider-mail.com/api/contacts/subscribe" method="POST" style="display:flex;flex-direction:column;gap:12px;">
-                <input type="hidden" name="tenant_id" value="10" />
+              <form data-newsletter-form style="display:flex;flex-direction:column;gap:12px;">
+                <input type="text" class="hp-field" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <input class="input" type="email" name="email" placeholder="tu@correo.com" required style="flex:1;min-width:200px;" />
                   <button type="submit" class="btn btn-primary">Suscribirme</button>
@@ -139,6 +140,7 @@
                   <input type="checkbox" name="opt_in" checked required style="accent-color:var(--pill-bg);" />
                   <span>Acepto recibir notificaciones de Batalla Group.</span>
                 </label>
+                <div class="newsletter-feedback" style="display:none;font-size:.86rem;"></div>
               </form>
             </div>
           </div>
@@ -158,6 +160,8 @@
           <a href="/">Inicio</a>
           <a href="/apps/">Aplicaciones</a>
           <a href="/empresa/">Empresa</a>
+          <a href="/soporte/">Soporte</a>
+          <a href="/prensa/">Prensa</a>
           <a href="/privacidad/">Privacidad</a>
           <a href="/terminos/">Términos</a>
         </nav>
@@ -186,12 +190,18 @@
           const email = document.getElementById('cf-email').value.trim();
           const topic = topicSel.value;
           const msg = document.getElementById('cf-msg').value.trim();
+          const hp = document.getElementById('cf-hp').value;
           const btn = document.getElementById('cf-submit');
           const fb = document.getElementById('cf-feedback');
 
           btn.disabled = true; btn.textContent = 'Enviando...';
-          const tag = `Contacto [${topic}] (${name}): ${msg.slice(0, 140)}`;
-          const res = await window.BatallaSite.submitLead({ email, servicio: tag });
+          const res = await window.BatallaSite.submitForm('contacto', {
+            nombre: name,
+            email,
+            asunto: topic,
+            mensaje: msg,
+            _hp: hp
+          });
           btn.disabled = false; btn.textContent = 'Enviar Solicitud →';
 
           const mailHref = `mailto:batallagroup@gmail.com?subject=${encodeURIComponent('[Batalla Group] ' + topic + ' — ' + name)}&body=${encodeURIComponent('Nombre: ' + name + '\nCorreo: ' + email + '\n\n' + msg)}`;

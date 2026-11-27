@@ -402,8 +402,8 @@
                 Entérate primero cuando publiquemos nuevas aplicaciones y actualizaciones importantes.
               </p>
             </div>
-            <form action="https://campaigns.insider-mail.com/api/contacts/subscribe" method="POST" style="display:flex;flex-direction:column;gap:12px;">
-              <input type="hidden" name="tenant_id" value="10" />
+            <form data-newsletter-form style="display:flex;flex-direction:column;gap:12px;">
+              <input type="text" class="hp-field" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <input class="input" type="email" name="email" placeholder="tu@correo.com" required style="flex:1;min-width:200px;" />
                 <button type="submit" class="btn btn-primary">Suscribirme</button>
@@ -412,6 +412,7 @@
                 <input type="checkbox" name="opt_in" checked required style="accent-color:var(--pill-bg);" />
                 <span>Acepto recibir avisos de nuevos productos de Batalla Group.</span>
               </label>
+              <div class="newsletter-feedback" style="display:none;font-size:.86rem;"></div>
             </form>
           </div>
         </div>
@@ -430,6 +431,8 @@
           <a href="/apps/">Aplicaciones</a>
           <a href="/motoficha/">MotoFicha</a>
           <a href="/empresa/">Empresa</a>
+          <a href="/soporte/">Soporte</a>
+          <a href="/prensa/">Prensa</a>
           <a href="/contacto/">Contacto</a>
           <a href="/privacidad/">Privacidad</a>
           <a href="/terminos/">Términos</a>

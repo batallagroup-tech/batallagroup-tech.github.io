@@ -1,0 +1,31 @@
+[
+  {
+    "app": "MotoFicha",
+    "version": "1.2.2",
+    "status": "En pruebas · Próximamente",
+    "badgeClass": "badge-moto",
+    "date": "Noviembre 2026",
+    "summary": "Refinamiento integral de la experiencia de garaje, fichas técnicas y bitácora de combustible.",
+    "changes": [
+      "Catálogo ampliado con más de 450 modelos de motocicletas listos para consulta sin conexión.",
+      "Vista renovada de Ficha Técnica con presión recomendada, aceite, bujía y cadena.",
+      "Registro rápido en Bitácora de servicios, refacciones y rendimiento real en km/L.",
+      "Compatibilidad visual optimizada para modo oscuro y modo claro en Garaje Multi-Moto."
+    ],
+    "url": "/motoficha/"
+  },
+  {
+    "app": "VoR — Verdad o Reto",
+    "version": "1.0",
+    "status": "Disponible en Google Play",
+    "badgeClass": "badge-rose",
+    "date": "2026",
+    "summary": "Lanzamiento oficial en Google Play con cuatro modos de juego listos para reuniones y fiestas.",
+    "changes": [
+      "Cuatro modos de intensidad: Familiar, Amigos, Fiesta Picante y Parejas.",
+      "Cientos de verdades y retos originales disponibles sin conexión a internet.",
+      "Partidas rápidas sin registros obligatorios ni cuentas previas."
+    ],
+    "url": "/apps/#vor"
+  }
+]

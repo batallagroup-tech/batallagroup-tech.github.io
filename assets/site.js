@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  const ENDPOINT_URL = 'https://hgdpamqzaywhcmayqnlh.supabase.co';
-  const ENDPOINT_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnZHBhbXF6YXl3aGNtYXlxbmxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMjA5MTksImV4cCI6MjEwMTc5NjkxOX0.crxcC1EIjBQlCTHAXhdH4T-CWHpi8nXjfB4O3rBOa58';
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyHg-tF6y-hoLYZjLl_jTDqDFwQJiyf0bCljO-JLKDrP64NFwQ4G6-is8Fe4Jyk7VhOUA/exec';
+  const CF_ANALYTICS_TOKEN = '';
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -22,6 +22,8 @@
     { title: 'IDScan: Escáner de Tarjetas', cat: 'Productividad', url: '/apps/#idscan', keywords: 'idscan escaner identificaciones tarjetas credenciales proximamente' },
     { title: 'Myco', cat: 'Comunicación', url: '/apps/#myco', keywords: 'myco mensajeria chat privado proximamente' },
     { title: 'Contacto y Alianzas', cat: 'Contacto', url: '/contacto/', keywords: 'contacto correo alianzas soporte prensa' },
+    { title: 'Centro de Soporte y Novedades', cat: 'Soporte', url: '/soporte/', keywords: 'soporte ayuda faq preguntas frecuentes fallo error reporte novedades changelog' },
+    { title: 'Sala de Prensa y Media Kit', cat: 'Prensa', url: '/prensa/', keywords: 'prensa media kit logotipo bg paleta colores biografia fundador ramses' },
     { title: 'Política de Privacidad General', cat: 'Legal', url: '/privacidad/', keywords: 'privacidad datos personales' },
     { title: 'Política de Privacidad — MotoFicha', cat: 'Legal', url: '/privacidad/motoficha/', keywords: 'motoficha privacidad respaldo' },
     { title: 'Política de Privacidad — IDScan', cat: 'Legal', url: '/privacidad/idscan/', keywords: 'idscan privacidad' },
@@ -79,25 +81,75 @@
     }, 3200);
   }
 
-  async function submitLead(payload) {
-    const email = (payload && payload.email ? payload.email : '').trim();
-    const servicio = (payload && payload.servicio ? payload.servicio : 'General').trim();
-    if (!email || !email.includes('@')) return { ok: false };
+  function initAnalytics() {
+    if (!CF_ANALYTICS_TOKEN) return;
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+    document.head.appendChild(s);
+  }
+
+  async function submitForm(tipo, payload) {
+    const data = Object.assign({ tipo: tipo || 'general', origen: window.location.pathname }, payload || {});
+    if (data._hp) return { ok: true, skipped: true };
+    if (typeof data.email === 'string') {
+      data.email = data.email.trim();
+      if (!data.email || !data.email.includes('@')) return { ok: false };
+    }
+    if (!WEB_APP_URL) return { ok: false, unconfigured: true };
     try {
-      const res = await fetch(`${ENDPOINT_URL}/rest/v1/notificaciones_lanzamientos`, {
+      const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': ENDPOINT_KEY,
-          'Authorization': `Bearer ${ENDPOINT_KEY}`,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify([{ email, servicio }])
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
       });
-      return { ok: res.ok };
+      if (!res.ok) return { ok: false };
+      try {
+        const json = await res.json();
+        return { ok: json && json.ok !== false };
+      } catch (e) {
+        return { ok: true };
+      }
     } catch (err) {
       return { ok: false };
     }
+  }
+
+  async function submitLead(payload) {
+    const email = (payload && payload.email ? payload.email : '').trim();
+    const servicio = (payload && payload.servicio ? payload.servicio : 'General').trim();
+    const _hp = payload && payload._hp ? payload._hp : '';
+    return submitForm('acceso', { email, servicio, _hp });
+  }
+
+  function initNewsletterForms() {
+    document.querySelectorAll('form[data-newsletter-form]').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailEl = form.querySelector('input[type="email"]');
+        const hpEl = form.querySelector('.hp-field');
+        const btn = form.querySelector('button[type="submit"]');
+        const fb = form.querySelector('.newsletter-feedback');
+        const email = emailEl ? emailEl.value.trim() : '';
+        const _hp = hpEl ? hpEl.value : '';
+        if (!email) return;
+
+        if (btn) { btn.disabled = true; btn.textContent = 'Suscribiendo...'; }
+        const res = await submitForm('boletin', { email, _hp });
+        if (btn) { btn.disabled = false; btn.textContent = 'Suscribirme'; }
+
+        if (fb) fb.style.display = 'block';
+        if (res.ok) {
+          if (fb) fb.innerHTML = `<span style="color:var(--emerald);"><strong>Suscripción confirmada</strong> para ${email.replace(/</g, '&lt;')}.</span>`;
+          showToast('Suscripción confirmada', 'success');
+          form.reset();
+        } else {
+          const mailHref = `mailto:batallagroup@gmail.com?subject=${encodeURIComponent('Suscripción Boletín Batalla Group')}&body=${encodeURIComponent('Deseo recibir novedades en: ' + email)}`;
+          if (fb) fb.innerHTML = `<span style="color:var(--moto);">Envía tu suscripción directa a <a href="${mailHref}" style="text-decoration:underline;">batallagroup@gmail.com →</a></span>`;
+        }
+      });
+    });
   }
 
   function normPath(p) {
@@ -235,6 +287,7 @@
           <h3 id="bg-notify-heading" style="font-size:1.35rem;margin-bottom:8px;">Recibir aviso de <span id="bg-notify-target">Batalla Group</span></h3>
           <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:20px;">Déjanos tu correo para recibir disponibilidad, actualizaciones y acceso anticipado.</p>
           <form id="bg-notify-form" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="text" id="bg-notify-hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <input type="hidden" id="bg-notify-service" value="General" />
             <div class="field">
               <label class="label" for="bg-notify-email">Correo electrónico</label>
@@ -274,9 +327,10 @@
       e.preventDefault();
       const email = document.getElementById('bg-notify-email').value.trim();
       const servicio = document.getElementById('bg-notify-service').value;
+      const _hp = (document.getElementById('bg-notify-hp') || {}).value || '';
       const btn = document.getElementById('bg-notify-submit');
       btn.disabled = true; btn.textContent = 'Registrando...';
-      const res = await submitLead({ email, servicio });
+      const res = await submitLead({ email, servicio, _hp });
       btn.disabled = false; btn.textContent = 'Registrarme ahora';
       feedback.style.display = 'block';
       if (res.ok) {
@@ -407,6 +461,7 @@
   }
 
   window.BatallaSite = {
+    submitForm,
     submitLead,
     showToast,
     normalizeText,
@@ -419,6 +474,8 @@
     initNavigation();
     ensureSearchModal();
     ensureNotifyModal();
+    initNewsletterForms();
     initMotion();
+    initAnalytics();
   });
 })();

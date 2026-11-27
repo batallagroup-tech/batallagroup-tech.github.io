@@ -31,6 +31,18 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://batallagroup-tech.github.io/soporte/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://batallagroup-tech.github.io/prensa/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://batallagroup-tech.github.io/privacidad/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
