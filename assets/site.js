@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BATALLA GROUP — SITE CONTROLLER (2026)
-   Theme, Mobile Drawer, Global Search, Early Access Modal
+   BATALLA GROUP — SITE CONTROLLER & MOTION ENGINE (2026)
+   Theme, Scroll Progress, Staggered Construction Reveals, 3D Tilt & Modals
    ========================================================================== */
 (function () {
   'use strict';
@@ -8,22 +8,25 @@
   const ENDPOINT_URL = 'https://hgdpamqzaywhcmayqnlh.supabase.co';
   const ENDPOINT_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnZHBhbXF6YXl3aGNtYXlxbmxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyMjA5MTksImV4cCI6MjEwMTc5NjkxOX0.crxcC1EIjBQlCTHAXhdH4T-CWHpi8nXjfB4O3rBOa58';
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const SITE_SEARCH_INDEX = [
-    { title: 'Inicio — Batalla Group', cat: 'Empresa', url: 'index.html', keywords: 'batalla group inicio corporativo' },
-    { title: 'Sobre la Empresa', cat: 'Empresa', url: 'empresa.html', keywords: 'empresa vision ramses batalla franco identidad valores' },
-    { title: 'Catálogo de Aplicaciones', cat: 'Aplicaciones', url: 'apps.html', keywords: 'apps catalogo aplicaciones productos' },
-    { title: 'MotoFicha', cat: 'Movilidad', url: 'motoficha.html', keywords: 'motoficha moto motocicleta mantenimiento aceite gasolina ficha tecnica garaje' },
-    { title: 'Calculadora de Servicio para Moto', cat: 'MotoFicha', url: 'motoficha.html#calc-moto', keywords: 'calculadora mantenimiento moto cambio aceite cadena gasolina' },
-    { title: 'VoR — Verdad o Reto', cat: 'Entretenimiento', url: 'apps.html#vor', keywords: 'vor verdad o reto juego fiesta amigos' },
-    { title: 'Ya Voy', cat: 'Logística', url: 'apps.html#yavoy', keywords: 'ya voy entregas domicilio repartidor negocios restaurantes' },
-    { title: 'IDScan: Escáner de Tarjetas', cat: 'Productividad', url: 'apps.html#idscan', keywords: 'idscan escaner identificaciones tarjetas credenciales' },
-    { title: 'Myco', cat: 'Comunicación', url: 'apps.html#myco', keywords: 'myco mensajeria chat privado cifrado' },
-    { title: 'Contacto y Alianzas', cat: 'Contacto', url: 'contacto.html', keywords: 'contacto correo alianzas soporte prensa' },
-    { title: 'Política de Privacidad General', cat: 'Legal', url: 'privacidad.html', keywords: 'privacidad datos personales' },
-    { title: 'Política de Privacidad — MotoFicha', cat: 'Legal', url: 'motoficha-privacidad.html', keywords: 'motoficha privacidad respaldo' },
-    { title: 'Política de Privacidad — IDScan', cat: 'Legal', url: 'escanear-ine-privacidad.html', keywords: 'idscan privacidad' },
-    { title: 'Política de Privacidad — Myco', cat: 'Legal', url: 'myco-privacidad.html', keywords: 'myco privacidad' },
-    { title: 'Términos y Condiciones', cat: 'Legal', url: 'terminos.html', keywords: 'terminos condiciones uso' }
+    { title: 'Inicio — Batalla Group', cat: 'Empresa', url: '/', keywords: 'batalla group inicio corporativo' },
+    { title: 'Sobre la Empresa y Dirección', cat: 'Empresa', url: '/empresa/', keywords: 'empresa vision ramses batalla franco @ramses_batalla ramses_batalla tiktok creador contenido identidad valores' },
+    { title: 'Catálogo de Aplicaciones', cat: 'Aplicaciones', url: '/apps/', keywords: 'apps catalogo aplicaciones productos' },
+    { title: 'MotoFicha', cat: 'Movilidad', url: '/motoficha/', keywords: 'motoficha moto motocicleta mantenimiento aceite gasolina ficha tecnica garaje pruebas' },
+    { title: 'Simulador de Servicio para Moto', cat: 'MotoFicha', url: '/motoficha/#calc-moto', keywords: 'calculadora mantenimiento moto cambio aceite cadena gasolina' },
+    { title: 'VoR — Verdad o Reto', cat: 'Entretenimiento', url: '/apps/#vor', keywords: 'vor verdad o reto juego fiesta amigos google play' },
+    { title: 'Ya Voy', cat: 'Logística', url: '/apps/#yavoy', keywords: 'ya voy entregas domicilio repartidor negocios restaurantes proximamente' },
+    { title: 'IDScan: Escáner de Tarjetas', cat: 'Productividad', url: '/apps/#idscan', keywords: 'idscan escaner identificaciones tarjetas credenciales proximamente' },
+    { title: 'Myco', cat: 'Comunicación', url: '/apps/#myco', keywords: 'myco mensajeria chat privado proximamente' },
+    { title: 'Contacto y Alianzas', cat: 'Contacto', url: '/contacto/', keywords: 'contacto correo alianzas soporte prensa' },
+    { title: 'Política de Privacidad General', cat: 'Legal', url: '/privacidad/', keywords: 'privacidad datos personales' },
+    { title: 'Política de Privacidad — MotoFicha', cat: 'Legal', url: '/privacidad/motoficha/', keywords: 'motoficha privacidad respaldo' },
+    { title: 'Política de Privacidad — IDScan', cat: 'Legal', url: '/privacidad/idscan/', keywords: 'idscan privacidad' },
+    { title: 'Política de Privacidad — Myco', cat: 'Legal', url: '/privacidad/myco/', keywords: 'myco privacidad' },
+    { title: 'Términos y Condiciones', cat: 'Legal', url: '/terminos/', keywords: 'terminos condiciones uso' }
   ];
 
   function normalizeText(str) {
@@ -97,12 +100,18 @@
     }
   }
 
+  function normPath(p) {
+    let s = (p || '/').split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    if (!s.startsWith('/')) s = '/' + s;
+    if (!s.endsWith('/')) s += '/';
+    return s;
+  }
+
   function initNavigation() {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
+    const curPath = normPath(window.location.pathname);
     document.querySelectorAll('.nav-links a, .mobile-drawer a').forEach(a => {
-      const href = (a.getAttribute('href') || '').split('#')[0];
-      if ((path === '' || path === 'index.html') && href === 'index.html') a.classList.add('active');
-      else if (href && href === path) a.classList.add('active');
+      const href = normPath(a.getAttribute('href'));
+      a.classList.toggle('active', href === curPath);
     });
 
     const toggle = document.getElementById('mobile-menu-toggle');
@@ -144,7 +153,7 @@
     let selectedIdx = 0;
 
     function renderResults(query) {
-      const q = normalizeText(query.trim());
+      const q = normalizeText(query.trim().replace(/^@+/, ''));
       const matches = q
         ? SITE_SEARCH_INDEX.filter(item => normalizeText(item.title + ' ' + item.cat + ' ' + item.keywords).includes(q))
         : SITE_SEARCH_INDEX.slice(0, 10);
@@ -168,7 +177,7 @@
       backdrop.classList.add('open');
       if (typeof prefill === 'string') input.value = prefill;
       renderResults(input.value);
-      setTimeout(() => input.focus(), 30);
+      setTimeout(() => input.focus(), 40);
     };
 
     function closeSearch() { backdrop.classList.remove('open'); }
@@ -283,22 +292,83 @@
     });
   }
 
-  function initReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('visible'));
-      return;
+  function initMotion() {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.id = 'bg-scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(bar);
+
+    const heroEmblem = document.querySelector('.hero-emblem');
+    let ticking = false;
+
+    function updateScrollEffects() {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+      if (heroEmblem && !prefersReducedMotion && window.innerWidth >= 820) {
+        const y = Math.min(220, window.scrollY);
+        heroEmblem.style.translate = `0px ${(y * 0.08).toFixed(1)}px`;
+      }
     }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    }, { passive: true });
+    updateScrollEffects();
+
+    document.querySelectorAll('[data-stagger]').forEach(group => {
+      group.querySelectorAll('.reveal, [data-reveal]').forEach((child, idx) => {
+        child.style.setProperty('--reveal-delay', `${Math.min(idx * 85, 340)}ms`);
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal, [data-reveal]');
+    if (revealEls.length) {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+        revealEls.forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('visible');
+          else io.observe(el);
+        });
+      }
+    }
+
+    if (hasFinePointer && !prefersReducedMotion) {
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.card');
+        if (card) {
+          const cr = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - cr.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - cr.top) + 'px');
         }
       });
-    }, { threshold: 0.05 });
-    els.forEach(el => io.observe(el));
+
+      document.querySelectorAll('.tilt-target').forEach(el => {
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          el.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+    }
   }
 
   window.BatallaSite = {
@@ -314,6 +384,6 @@
     initNavigation();
     ensureSearchModal();
     ensureNotifyModal();
-    initReveal();
+    initMotion();
   });
 })();

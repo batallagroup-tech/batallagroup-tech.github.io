@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoFicha — Control de Mantenimiento, Ficha Técnica y Gasolina | Batalla Group</title>
+  <meta name="description" content="MotoFicha es la aplicación de Batalla Group para cuidar tu motocicleta. Catálogo con más de 450 modelos, alertas por kilómetros y días, consumo real de gasolina y documentos offline." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="canonical" href="https://batallagroup-tech.github.io/motoficha/" />
+
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Batalla Group" />
+  <meta property="og:title" content="MotoFicha — Tu moto, bajo control total" />
+  <meta property="og:description" content="Mantenimiento por kilómetros y días, ficha técnica de +450 modelos, consumo de gasolina y billetera de documentos offline." />
+  <meta property="og:url" content="https://batallagroup-tech.github.io/motoficha/" />
+  <meta property="og:image" content="https://batallagroup-tech.github.io/assets/img/og-motoficha.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MotoFicha — Mantenimiento y Ficha Técnica de Motos" />
+  <meta name="twitter:description" content="Lleva el control completo de mantenimiento, gasolina y documentos de tu motocicleta con MotoFicha." />
+  <meta name="twitter:image" content="https://batallagroup-tech.github.io/assets/img/og-motoficha.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/motoficha-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MotoFicha",
+        "operatingSystem": "Android",
+        "applicationCategory": "AutoAndVehiclesApplication",
+        "softwareVersion": "1.2.2",
+        "inLanguage": ["es", "en"],
+        "url": "https://batallagroup-tech.github.io/motoficha/",
+        "image": "https://batallagroup-tech.github.io/assets/img/motoficha-icon.png",
+        "author": { "@type": "Organization", "name": "Batalla Group", "url": "https://batallagroup-tech.github.io/" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "MXN" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿MotoFicha funciona sin conexión a internet?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Tu garaje, fichas técnicas, registro de servicios, cargas de gasolina y billetera de documentos funcionan completamente sin conexión. Solo requieres internet si decides respaldar tus datos en tu Google Drive." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué marcas de motocicletas incluye el catálogo de MotoFicha?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Incluye más de 450 modelos precargados de marcas como Italika, Honda, Yamaha, Vento, Bajaj, Suzuki, Kawasaki, KTM, BMW, TVS y Hero, además de permitir agregar cualquier moto personalizada." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo protege MotoFicha mis documentos e información?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Tu información permanece guardada en tu teléfono. Si activas el respaldo opcional en la nube, tus datos se protegen antes de almacenarse en tu propia cuenta de Google Drive." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo llevar el control de varias motocicletas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Desde Garaje puedes registrar múltiples motocicletas por separado, cada una con su propio odómetro, recordatorios, ficha técnica e historial." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="studio-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
+        <span>Batalla Group</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/apps/" class="nav-link">Aplicaciones</a>
+        <a href="/empresa/" class="nav-link">Empresa</a>
+        <a href="/contacto/" class="nav-link">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Buscar en el sitio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tema"></button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
+    <a href="/">Inicio <span>→</span></a>
+    <a href="/apps/">Aplicaciones <span>→</span></a>
+    <a href="/empresa/">Empresa <span>→</span></a>
+    <a href="/contacto/">Contacto <span>→</span></a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="showcase-stage">
+          <div class="stage-slide active" style="display:grid;">
+            <div>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+                <img src="/assets/img/motoficha-icon.png" alt="MotoFicha" style="width:58px;height:58px;border-radius:15px;" />
+                <span class="badge badge-moto">En pruebas · Próximamente en Google Play</span>
+              </div>
+              <h1 class="hero-title hero-enter hero-enter-1" style="font-size:clamp(2.2rem,4.5vw,3.5rem);margin-bottom:16px;">
+                Tu moto, bajo <span style="color:var(--moto);">control total</span>.
+              </h1>
+              <p class="section-lead hero-enter hero-enter-2" style="margin-bottom:24px;">
+                Centraliza el mantenimiento preventivo de tu motocicleta, su ficha técnica exacta, el gasto real de gasolina y tus documentos importantes en una aplicación rápida que funciona incluso sin internet.
+              </p>
+
+              <div class="hero-enter hero-enter-3" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
+                <button type="button" class="btn btn-moto" data-notify="MotoFicha — Lanzamiento en Google Play">Unirme a Acceso Anticipado</button>
+                <a href="#calc-moto" class="btn btn-secondary">Simulador ↓</a>
+                <a href="/privacidad/motoficha/" class="btn btn-ghost">Privacidad</a>
+              </div>
+
+              <div class="screen-pills" id="mf-gallery-tabs" aria-label="Vistas de MotoFicha">
+                <button type="button" class="screen-pill active" data-src="/assets/img/motoficha-dashboard.webp" data-title="Panel de Control" data-desc="Visualiza el estado general de tus servicios pendientes, próximos cambios y salud de tu motocicleta.">Dashboard</button>
+                <button type="button" class="screen-pill" data-src="/assets/img/motoficha-ficha.webp" data-title="Ficha Técnica" data-desc="Consulta presión recomendada de llantas, tipo de aceite, bujía, cadena y capacidad del tanque en segundos.">Ficha Técnica</button>
+                <button type="button" class="screen-pill" data-src="/assets/img/motoficha-bitacora.webp" data-title="Bitácora y Combustible" data-desc="Registra servicios, costos, refacciones y cargas de gasolina con rendimiento calculado en km/L.">Bitácora</button>
+                <button type="button" class="screen-pill" data-src="/assets/img/motoficha-garaje.webp" data-title="Garaje Multi-Moto" data-desc="Administra más de una motocicleta desde tu perfil, cada una con su propio historial y recordatorios.">Garaje</button>
+              </div>
+              <div style="font-size:.88rem;color:var(--text-secondary);">
+                <strong id="mf-gallery-title" style="color:var(--text);">Panel de Control:</strong>
+                <span id="mf-gallery-desc">Visualiza el estado general de tus servicios pendientes, próximos cambios y salud de tu motocicleta.</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="phone-bezel tilt-target">
+                <img id="mf-gallery-img" src="/assets/img/motoficha-dashboard.webp" alt="Captura real de MotoFicha" class="real-screen" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rule">
+      <div class="container">
+        <div style="margin-bottom:32px;" data-reveal>
+          <h2 class="section-title" style="margin-bottom:8px;">Todo lo que necesitas para cuidar tu moto</h2>
+          <p class="section-lead">Diseñada para motociclistas de ciudad, trabajo diario y carretera.</p>
+        </div>
+
+        <div class="grid-4" data-stagger>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Catálogo +450 Modelos</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Fichas precargadas de Italika, Honda, Yamaha, Vento, Bajaj, Suzuki, KTM, Kawasaki y motos personalizadas.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Alertas por Km y Días</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Recordatorios inteligentes que consideran tanto la distancia recorrida como el tiempo transcurrido.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Ficha Técnica a la Mano</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Presión de llantas (PSI), aceite, bujía, cadena y datos esenciales siempre listos para taller.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Gasto de Gasolina</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Calcula tu rendimiento real en km/L y detecta cambios en el consumo antes de que sean fallas mayores.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Billetera sin Conexión</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Guarda licencia, tarjeta de circulación y póliza de seguro para mostrarlas incluso sin señal.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Respaldo en tu Nube</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Copia de seguridad privada directamente en tu propia cuenta de Google Drive si decides activarla.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Pre-Viaje y Síntomas</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Lista rápida de inspección antes de salir y guía orientativa de síntomas mecánicos comunes.</p>
+          </div>
+          <div class="card card-hover reveal">
+            <h3 style="font-size:1.05rem;margin-bottom:8px;">Reportes en PDF</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Exporta tu historial de servicios y mantenimiento para respaldar el cuidado y valor de tu moto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc-moto" class="section section-rule">
+      <div class="container">
+        <div class="grid-2" data-stagger style="align-items:start;">
+          <div data-reveal="left">
+            <h2 class="section-title" style="margin-bottom:10px;">Calcula tu próximo servicio</h2>
+            <p class="section-lead" style="margin-bottom:24px;">
+              Obtén una referencia rápida de cuándo te toca cambiar aceite y cuánto destinas al mes en gasolina. En MotoFicha estos recordatorios se ajustan automáticamente a tu moto.
+            </p>
+            <button type="button" class="btn btn-moto" data-notify="MotoFicha — Lanzamiento en Google Play">Avisarme al abrir en Play Store</button>
+          </div>
+
+          <div class="card" data-reveal="right" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <h3 style="font-size:1.18rem;">Simulador de Mantenimiento</h3>
+              <span class="badge badge-moto">Gratis</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="m-tipo">Tipo de motocicleta</label>
+                <select class="select" id="m-tipo">
+                  <option value="trabajo">Trabajo / Scooter (110–150 cc)</option>
+                  <option value="urbana" selected>Urbana / Deportiva (150–300 cc)</option>
+                  <option value="alta">Media / Alta Cilindrada (&gt;300 cc)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="m-odo">Kilometraje actual (km)</label>
+                <input class="input" type="number" id="m-odo" value="12400" min="0" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="m-ultimo">Km último cambio de aceite</label>
+                <input class="input" type="number" id="m-ultimo" value="10500" min="0" />
+              </div>
+              <div class="field">
+                <label class="label" for="m-semanal">Uso semanal (km/sem)</label>
+                <input class="input" type="number" id="m-semanal" value="220" min="1" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="m-gas">Precio gasolina ($ MXN / L)</label>
+              <input class="input" type="number" id="m-gas" value="24.5" step="0.1" min="1" />
+            </div>
+            <div class="result-box" id="m-calc-out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rule">
+      <div class="container" style="max-width:860px;">
+        <h2 class="section-title" data-reveal style="margin-bottom:24px;">Preguntas Frecuentes</h2>
+
+        <div class="faq-list" data-stagger>
+          <details class="faq-item reveal" open>
+            <summary>¿MotoFicha funciona sin conexión a internet?</summary>
+            <div class="faq-answer">Sí. Tu garaje, fichas técnicas, registro de servicios, cargas de gasolina y billetera de documentos operan sin necesidad de internet. Solo requieres red si decides activar el respaldo en Google Drive.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Qué marcas incluye el catálogo?</summary>
+            <div class="faq-answer">Cuenta con más de 450 fichas técnicas precargadas de marcas como Italika, Honda, Yamaha, Vento, Bajaj, Suzuki, Kawasaki, KTM, BMW, TVS y Hero, además de permitir agregar cualquier moto personalizada.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Cómo protege MotoFicha mis documentos?</summary>
+            <div class="faq-answer">Tus datos se almacenan directamente en tu dispositivo. Si decides activar el respaldo opcional en la nube, la información se resguarda en tu propia cuenta privada de Google Drive.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Puedo registrar más de una motocicleta?</summary>
+            <div class="faq-answer">Sí. Desde Garaje puedes administrar múltiples motocicletas por separado, cada una con su propio odómetro, ficha técnica, recordatorios y reportes PDF.</div>
+          </details>
+        </div>
+
+        <div class="card reveal" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>Privacidad y Soporte</strong>
+            <div style="font-size:.88rem;color:var(--text-secondary);">Consulta la política de privacidad de la app o envíanos un mensaje.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="/privacidad/motoficha/" class="btn btn-secondary btn-sm">Política de Privacidad MotoFicha</a>
+            <a href="/contacto/?tema=Soporte%20MotoFicha" class="btn btn-primary btn-sm">Soporte →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <a href="/" class="brand">
+          <img src="/assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
+          <span>Batalla Group</span>
+        </a>
+        <nav class="footer-nav" aria-label="Enlaces del pie">
+          <a href="/">Inicio</a>
+          <a href="/apps/">Aplicaciones</a>
+          <a href="/empresa/">Empresa</a>
+          <a href="/privacidad/motoficha/">Privacidad MotoFicha</a>
+          <a href="/contacto/">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Batalla Group · MotoFicha</span>
+        <span><a href="mailto:batallagroup@gmail.com">batallagroup@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const gImg = document.getElementById('mf-gallery-img');
+      const gTitle = document.getElementById('mf-gallery-title');
+      const gDesc = document.getElementById('mf-gallery-desc');
+      document.querySelectorAll('#mf-gallery-tabs .screen-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mf-gallery-tabs .screen-pill').forEach(b => b.classList.toggle('active', b === btn));
+          if (!gImg) return;
+          gImg.classList.add('is-switching');
+          setTimeout(() => {
+            gImg.src = btn.getAttribute('data-src');
+            if (gTitle) gTitle.textContent = btn.getAttribute('data-title') + ':';
+            if (gDesc) gDesc.textContent = btn.getAttribute('data-desc');
+            gImg.classList.remove('is-switching');
+          }, 140);
+        });
+      });
+
+      const specs = {
+        trabajo: { oilKm: 2500, oilDays: 90, chainKm: 600, kml: 38, sparkKm: 6000 },
+        urbana:  { oilKm: 3500, oilDays: 120, chainKm: 700, kml: 30, sparkKm: 8000 },
+        alta:    { oilKm: 6000, oilDays: 180, chainKm: 800, kml: 18, sparkKm: 12000 }
+      };
+
+      function updateCalc() {
+        const tipo = document.getElementById('m-tipo').value;
+        const odo = Math.max(0, parseFloat(document.getElementById('m-odo').value) || 0);
+        const ultimo = Math.max(0, parseFloat(document.getElementById('m-ultimo').value) || 0);
+        const semanal = Math.max(1, parseFloat(document.getElementById('m-semanal').value) || 1);
+        const gasPrice = Math.max(1, parseFloat(document.getElementById('m-gas').value) || 24);
+        const s = specs[tipo];
+
+        const nextOilKm = ultimo + s.oilKm;
+        const kmLeft = nextOilKm - odo;
+        const daysLeft = Math.round((Math.max(0, kmLeft) / semanal) * 7);
+        const monthlyFuelCost = ((semanal * 4.33) / s.kml) * gasPrice;
+
+        const statusBadge = kmLeft <= 0
+          ? `<span class="badge badge-rose">Servicio vencido por ${Math.abs(Math.round(kmLeft))} km</span>`
+          : kmLeft <= 400
+          ? `<span class="badge badge-moto">Próximo servicio en ${Math.round(kmLeft)} km</span>`
+          : `<span class="badge badge-emerald">En regla · Faltan ${Math.round(kmLeft)} km</span>`;
+
+        document.getElementById('m-calc-out').innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong style="font-size:1rem;">Diagnóstico Estimado</strong>
+            ${statusBadge}
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:.88rem;">
+            <div><span style="color:var(--text-muted);display:block;">Próximo cambio de aceite</span><strong>${nextOilKm.toLocaleString('es-MX')} km</strong> <span style="color:var(--text-muted);font-size:.78rem;">(~${daysLeft} días o máx ${s.oilDays}d)</span></div>
+            <div><span style="color:var(--text-muted);display:block;">Gasto mensual gasolina est.</span><strong style="color:var(--moto);">$${monthlyFuelCost.toFixed(0)} MXN</strong> <span style="color:var(--text-muted);font-size:.78rem;">(~${s.kml} km/L ref.)</span></div>
+            <div><span style="color:var(--text-muted);display:block;">Cadena</span><strong>Cada ${s.chainKm} km</strong></div>
+            <div><span style="color:var(--text-muted);display:block;">Bujía y filtro de aire</span><strong>Cada ${s.sparkKm.toLocaleString('es-MX')} km</strong></div>
+          </div>`;
+      }
+
+      ['m-tipo', 'm-odo', 'm-ultimo', 'm-semanal', 'm-gas'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateCalc);
+      });
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

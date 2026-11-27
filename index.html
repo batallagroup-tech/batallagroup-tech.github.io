@@ -24,12 +24,12 @@
   <meta name="twitter:description" content="Conoce Batalla Group y el ecosistema de aplicaciones que estamos construyendo." />
   <meta name="twitter:image" content="https://batallagroup-tech.github.io/og-image.png" />
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/img/bg-logo-1024.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/img/bg-logo-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css" />
 
   <script type="application/ld+json">
   {
@@ -42,12 +42,20 @@
         "url": "https://batallagroup-tech.github.io/",
         "logo": "https://batallagroup-tech.github.io/assets/img/bg-logo-1024.png",
         "email": "batallagroup@gmail.com",
-        "founder": { "@type": "Person", "name": "Ramses Antonio Batalla Franco" },
+        "founder": {
+          "@type": "Person",
+          "name": "Ramses Antonio Batalla Franco",
+          "alternateName": ["Ramses Batalla", "@ramses_batalla"],
+          "sameAs": [
+            "https://www.tiktok.com/@ramses_batalla",
+            "https://instagram.com/ramses_batalla",
+            "https://www.facebook.com/profile.php?id=100083306561699"
+          ]
+        },
         "sameAs": [
+          "https://www.tiktok.com/@ramses_batalla",
           "https://instagram.com/ramses_batalla",
           "https://www.facebook.com/profile.php?id=100083306561699",
-          "https://tiktok.com/@ramses_batalla",
-          "https://play.google.com/store/apps/details?id=com.batallagroup.motoficha",
           "https://play.google.com/store/apps/details?id=com.batallagroup.vor"
         ]
       },
@@ -72,16 +80,16 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
+      <a href="/" class="brand">
+        <img src="/assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
         <span>Batalla Group</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="index.html" class="nav-link active">Inicio</a>
-        <a href="apps.html" class="nav-link">Aplicaciones</a>
-        <a href="empresa.html" class="nav-link">Empresa</a>
-        <a href="contacto.html" class="nav-link">Contacto</a>
+        <a href="/" class="nav-link active">Inicio</a>
+        <a href="/apps/" class="nav-link">Aplicaciones</a>
+        <a href="/empresa/" class="nav-link">Empresa</a>
+        <a href="/contacto/" class="nav-link">Contacto</a>
       </nav>
 
       <div class="nav-actions">
@@ -97,24 +105,24 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
-    <a href="index.html" class="active">Inicio <span>→</span></a>
-    <a href="apps.html">Aplicaciones <span>→</span></a>
-    <a href="empresa.html">Empresa <span>→</span></a>
-    <a href="contacto.html">Contacto <span>→</span></a>
+    <a href="/" class="active">Inicio <span>→</span></a>
+    <a href="/apps/">Aplicaciones <span>→</span></a>
+    <a href="/empresa/">Empresa <span>→</span></a>
+    <a href="/contacto/">Contacto <span>→</span></a>
   </nav>
 
   <main>
     <!-- ══ BANDA 1: PRESENTACIÓN CORPORATIVA LIMPIA ══ -->
     <section class="hero-centered">
       <div class="container">
-        <img src="assets/img/bg-logo-1024.png" alt="Monograma oficial BG de Batalla Group" class="hero-emblem" width="108" height="108" />
-        <h1 class="hero-title">Tecnología diseñada para la vida real.</h1>
-        <p class="section-lead">
+        <img src="/assets/img/bg-logo-1024.png" alt="Monograma oficial BG de Batalla Group" class="hero-emblem hero-enter hero-enter-1 tilt-target" width="108" height="108" />
+        <h1 class="hero-title hero-enter hero-enter-2">Tecnología diseñada para la vida real.</h1>
+        <p class="section-lead hero-enter hero-enter-3">
           En <strong>Batalla Group</strong> creamos aplicaciones y soluciones digitales pensadas para simplificar tu día a día con claridad, privacidad y diseño cuidadoso.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-enter hero-enter-4">
           <a href="#productos" class="btn btn-primary">Explorar Aplicaciones ↓</a>
-          <a href="empresa.html" class="btn btn-secondary">Conocer la Empresa →</a>
+          <a href="/empresa/" class="btn btn-secondary">Conocer la Empresa →</a>
         </div>
       </div>
     </section>
@@ -122,13 +130,14 @@
     <!-- ══ BANDA 2: CARRUSEL INTERACTIVO ESCALABLE ══ -->
     <section id="productos" class="section section-rule">
       <div class="container">
-        <div class="carousel-header">
+        <div class="carousel-header" data-reveal>
           <div>
             <h2 class="section-title" style="margin-bottom:8px;">Lo que estamos construyendo</h2>
             <p class="section-lead">Explora cada producto directamente desde nuestro visor interactivo o visita el catálogo completo.</p>
           </div>
           <div class="carousel-nav">
             <div class="carousel-tabs" role="tablist" aria-label="Selector de aplicaciones">
+              <span class="carousel-slider-pill" id="carousel-slider-pill" aria-hidden="true"></span>
               <button type="button" class="carousel-tab active" data-stage="0">MotoFicha</button>
               <button type="button" class="carousel-tab" data-stage="1">VoR</button>
               <button type="button" class="carousel-tab" data-stage="2">Ya Voy</button>
@@ -142,40 +151,40 @@
           </div>
         </div>
 
-        <div class="showcase-stage">
-          <!-- SLIDE 0: MOTOFICHA (CAPTURAS REALES) -->
+        <div class="showcase-stage" id="showcase-stage" data-accent="moto" data-reveal>
+          <!-- SLIDE 0: MOTOFICHA -->
           <div class="stage-slide active" data-slide-idx="0">
             <div>
-              <div class="phone-bezel">
-                <img id="home-mf-img" src="assets/img/motoficha-dashboard.webp" alt="Captura real de MotoFicha" class="real-screen" />
+              <div class="phone-bezel tilt-target">
+                <img id="home-mf-img" src="/assets/img/motoficha-dashboard.webp" alt="Captura real de MotoFicha" class="real-screen" />
               </div>
             </div>
             <div>
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
-                <img src="assets/img/motoficha-icon.png" alt="MotoFicha" style="width:48px;height:48px;border-radius:12px;" />
-                <span class="badge badge-moto">v1.2.2 · Disponible</span>
+                <img src="/assets/img/motoficha-icon.png" alt="MotoFicha" style="width:48px;height:48px;border-radius:12px;" />
+                <span class="badge badge-moto">En pruebas · Próximamente</span>
               </div>
               <h3 style="font-size:2rem;margin-bottom:12px;">MotoFicha</h3>
               <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:8px;">
                 Tu moto bajo control técnico total. Centraliza recordatorios de servicio por kilómetros y días, especificaciones de más de 450 modelos, consumo real de gasolina y tus documentos sin necesidad de conexión.
               </p>
               <div class="screen-pills" aria-label="Pantallas de MotoFicha">
-                <button type="button" class="screen-pill active" data-mf-shot="assets/img/motoficha-dashboard.webp">Dashboard</button>
-                <button type="button" class="screen-pill" data-mf-shot="assets/img/motoficha-ficha.webp">Ficha Técnica</button>
-                <button type="button" class="screen-pill" data-mf-shot="assets/img/motoficha-bitacora.webp">Bitácora</button>
-                <button type="button" class="screen-pill" data-mf-shot="assets/img/motoficha-garaje.webp">Garaje</button>
+                <button type="button" class="screen-pill active" data-mf-shot="/assets/img/motoficha-dashboard.webp">Dashboard</button>
+                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-ficha.webp">Ficha Técnica</button>
+                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-bitacora.webp">Bitácora</button>
+                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-garaje.webp">Garaje</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <a href="motoficha.html" class="btn btn-moto">Ver MotoFicha →</a>
-                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.motoficha" target="_blank" rel="noopener" class="btn btn-secondary">Google Play ↗</a>
+                <a href="/motoficha/" class="btn btn-moto">Ver MotoFicha →</a>
+                <button type="button" class="btn btn-secondary" data-notify="MotoFicha — Lanzamiento en Google Play">Acceso Anticipado</button>
               </div>
             </div>
           </div>
 
-          <!-- SLIDE 1: VOR (DISEÑO INTERACTIVO RESTAURADO) -->
+          <!-- SLIDE 1: VOR -->
           <div class="stage-slide" data-slide-idx="1">
             <div>
-              <div class="phone-bezel">
+              <div class="phone-bezel tilt-target">
                 <div class="phone-screen-mock vor-screen">
                   <div class="phone-island"></div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -204,15 +213,14 @@
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary">Descargar en Google Play ↗</a>
-                <a href="apps.html#vor" class="btn btn-secondary">Detalles</a>
+                <a href="/apps/#vor" class="btn btn-secondary">Detalles</a>
               </div>
             </div>
           </div>
 
-          <!-- SLIDE 2: YA VOY (TRÍO 3D RESTAURADO) -->
+          <!-- SLIDE 2: YA VOY -->
           <div class="stage-slide" data-slide-idx="2">
             <div class="trio-phones" aria-label="Vista del ecosistema de 3 aplicaciones Ya Voy">
-              <!-- Negocios -->
               <div class="trio-unit trio-left">
                 <div class="trio-inner" style="background:#0F172A;">
                   <div style="display:flex;justify-content:space-between;color:#10B981;font-weight:700;margin-bottom:8px;">
@@ -226,7 +234,6 @@
                   <div style="margin-top:auto;color:#94A3B8;padding:6px;background:rgba(255,255,255,0.04);border-radius:6px;">Hoy: $1,450 MXN</div>
                 </div>
               </div>
-              <!-- Usuario -->
               <div class="trio-unit trio-center">
                 <div class="trio-inner" style="background:#0B0F19;">
                   <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -247,7 +254,6 @@
                   </div>
                 </div>
               </div>
-              <!-- Repartidor -->
               <div class="trio-unit trio-right">
                 <div class="trio-inner" style="background:#0F172A;">
                   <div style="display:flex;justify-content:space-between;color:#38BDF8;font-weight:700;margin-bottom:8px;">
@@ -262,14 +268,14 @@
             </div>
 
             <div>
-              <span class="badge badge-rose" style="margin-bottom:14px;">Próximo Lanzamiento · 3 Apps</span>
+              <span class="badge badge-rose" style="margin-bottom:14px;">Próximamente · 3 Apps</span>
               <h3 style="font-size:2rem;margin-bottom:12px;">Ya Voy</h3>
               <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
                 Red de entregas locales que conecta a clientes, comercios y repartidores en un ecosistema ágil y justo diseñado para ciudades y comunidades en crecimiento.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <button type="button" class="btn btn-primary" data-notify="Ya Voy — Lanzamiento">Notificarme al lanzar</button>
-                <a href="apps.html#yavoy" class="btn btn-secondary">Ver las 3 Apps →</a>
+                <a href="/apps/#yavoy" class="btn btn-secondary">Ver las 3 Apps →</a>
               </div>
             </div>
           </div>
@@ -277,7 +283,7 @@
           <!-- SLIDE 3: IDSCAN -->
           <div class="stage-slide" data-slide-idx="3">
             <div>
-              <div class="phone-bezel">
+              <div class="phone-bezel tilt-target">
                 <div class="phone-screen-mock" style="background:#0F172A;">
                   <div class="phone-island"></div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -301,14 +307,14 @@
               </div>
             </div>
             <div>
-              <span class="badge badge-sky" style="margin-bottom:14px;">Privacidad en Dispositivo</span>
+              <span class="badge badge-sky" style="margin-bottom:14px;">Próximamente</span>
               <h3 style="font-size:2rem;margin-bottom:12px;">IDScan: Escáner de Tarjetas</h3>
               <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
                 Captura frente y reverso de credenciales en tamaño real listas para imprimir o guardar, manteniendo tus documentos siempre contigo sin subir imágenes a terceros.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="button" class="btn btn-primary" data-notify="IDScan">Solicitar Acceso</button>
-                <a href="escanear-ine-privacidad.html" class="btn btn-secondary">Política de Privacidad</a>
+                <button type="button" class="btn btn-primary" data-notify="IDScan">Notificarme al lanzar</button>
+                <a href="/privacidad/idscan/" class="btn btn-secondary">Política de Privacidad</a>
               </div>
             </div>
           </div>
@@ -316,7 +322,7 @@
           <!-- SLIDE 4: MYCO -->
           <div class="stage-slide" data-slide-idx="4">
             <div>
-              <div class="phone-bezel">
+              <div class="phone-bezel tilt-target">
                 <div class="phone-screen-mock" style="background:#06120E;">
                   <div class="phone-island"></div>
                   <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(16,185,129,0.2);margin-bottom:12px;">
@@ -347,15 +353,15 @@
                 Mensajería privada enfocada en comunicación directa y cifrada sin depender de servidores centrales ni exigir tu número telefónico personal.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="button" class="btn btn-primary" data-notify="Myco">Unirme a Lista</button>
-                <a href="myco-privacidad.html" class="btn btn-secondary">Política de Privacidad</a>
+                <button type="button" class="btn btn-primary" data-notify="Myco">Notificarme al lanzar</button>
+                <a href="/privacidad/myco/" class="btn btn-secondary">Política de Privacidad</a>
               </div>
             </div>
           </div>
         </div>
 
         <div style="text-align:center;margin-top:24px;">
-          <a href="apps.html" class="btn btn-ghost btn-sm">Explorar todo el catálogo y vista rápida →</a>
+          <a href="/apps/" class="btn btn-ghost btn-sm">Explorar todo el catálogo y vista rápida →</a>
         </div>
       </div>
     </section>
@@ -363,10 +369,10 @@
     <!-- ══ BANDA 3: EMPRESA & NOVEDADES ══ -->
     <section class="section section-rule">
       <div class="container">
-        <div class="grid-2">
-          <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+        <div class="grid-2" data-stagger>
+          <div class="card card-hover" data-reveal="left" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
             <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
-              <img src="assets/img/ramses-batalla.webp" alt="Ramses Antonio Batalla Franco" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--border-strong);" />
+              <img src="/assets/img/ramses-batalla.webp" alt="Ramses Antonio Batalla Franco" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--border-strong);" />
               <div>
                 <h2 style="font-size:1.35rem;margin-bottom:2px;">Sobre Batalla Group</h2>
                 <div style="font-size:.88rem;color:var(--text-muted);">Ramses Antonio Batalla Franco · Fundador y Director General</div>
@@ -376,12 +382,12 @@
               Creemos en el software bien pensado: herramientas concretas, experiencias cuidadas y respeto absoluto por la privacidad de cada usuario.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="empresa.html" class="btn btn-secondary btn-sm">Conocer más →</a>
-              <a href="contacto.html" class="btn btn-ghost btn-sm">Contactar</a>
+              <a href="/empresa/" class="btn btn-secondary btn-sm">Conocer más →</a>
+              <a href="/contacto/" class="btn btn-ghost btn-sm">Contactar</a>
             </div>
           </div>
 
-          <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+          <div class="card card-hover" data-reveal="right" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
             <div>
               <h2 style="font-size:1.35rem;margin-bottom:6px;">Novedades y Lanzamientos</h2>
               <p style="font-size:.92rem;color:var(--text-secondary);">
@@ -408,17 +414,17 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-row">
-        <a href="index.html" class="brand">
-          <img src="assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
+        <a href="/" class="brand">
+          <img src="/assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="34" height="34" />
           <span>Batalla Group</span>
         </a>
         <nav class="footer-nav" aria-label="Enlaces del pie de página">
-          <a href="apps.html">Aplicaciones</a>
-          <a href="motoficha.html">MotoFicha</a>
-          <a href="empresa.html">Empresa</a>
-          <a href="contacto.html">Contacto</a>
-          <a href="privacidad.html">Privacidad</a>
-          <a href="terminos.html">Términos</a>
+          <a href="/apps/">Aplicaciones</a>
+          <a href="/motoficha/">MotoFicha</a>
+          <a href="/empresa/">Empresa</a>
+          <a href="/contacto/">Contacto</a>
+          <a href="/privacidad/">Privacidad</a>
+          <a href="/terminos/">Términos</a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -428,34 +434,64 @@
     </div>
   </footer>
 
-  <script src="assets/site.js"></script>
+  <script src="/assets/site.js"></script>
   <script>
     (function () {
-      // Carousel Controller
+      const stage = document.getElementById('showcase-stage');
       const tabs = document.querySelectorAll('.carousel-tab[data-stage]');
+      const sliderPill = document.getElementById('carousel-slider-pill');
       const slides = document.querySelectorAll('.stage-slide[data-slide-idx]');
+      const accents = ['moto', 'vor', 'yavoy', 'idscan', 'myco'];
       let cur = 0;
 
+      function syncPill() {
+        const activeTab = tabs[cur];
+        if (!activeTab || !sliderPill) return;
+        sliderPill.style.width = activeTab.offsetWidth + 'px';
+        sliderPill.style.height = activeTab.offsetHeight + 'px';
+        sliderPill.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
+      }
+
       function setStage(idx) {
-        cur = (idx + slides.length) % slides.length;
+        const nextIdx = (idx + slides.length) % slides.length;
+        const isPrev = idx < cur && !(cur === slides.length - 1 && idx === 0);
+        cur = nextIdx;
+
+        if (stage) stage.setAttribute('data-accent', accents[cur] || 'moto');
         tabs.forEach(t => t.classList.toggle('active', Number(t.dataset.stage) === cur));
-        slides.forEach(s => s.classList.toggle('active', Number(s.dataset.slideIdx) === cur));
+        slides.forEach(s => {
+          const isTarget = Number(s.dataset.slideIdx) === cur;
+          s.classList.remove('active', 'dir-prev');
+          if (isTarget) {
+            void s.offsetWidth;
+            if (isPrev) s.classList.add('dir-prev');
+            s.classList.add('active');
+          }
+        });
+        syncPill();
       }
 
       tabs.forEach(t => t.addEventListener('click', () => setStage(Number(t.dataset.stage))));
       document.getElementById('stage-prev').addEventListener('click', () => setStage(cur - 1));
       document.getElementById('stage-next').addEventListener('click', () => setStage(cur + 1));
+      window.addEventListener('resize', syncPill);
+      syncPill();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncPill);
 
-      // MotoFicha screenshot switcher
       const mfImg = document.getElementById('home-mf-img');
       document.querySelectorAll('.screen-pill[data-mf-shot]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (mfImg) mfImg.src = btn.getAttribute('data-mf-shot');
+          const nextSrc = btn.getAttribute('data-mf-shot');
           document.querySelectorAll('.screen-pill[data-mf-shot]').forEach(b => b.classList.toggle('active', b === btn));
+          if (!mfImg) return;
+          mfImg.classList.add('is-switching');
+          setTimeout(() => {
+            mfImg.src = nextSrc;
+            mfImg.classList.remove('is-switching');
+          }, 140);
         });
       });
 
-      // VoR interactive demo inside phone bezel
       const verdades = [
         '“¿Cuál ha sido la excusa más absurda que has usado para cancelar un plan?”',
         '“¿Qué es lo primero que notas en una persona al conocerla?”',
@@ -469,15 +505,24 @@
       let vIdx = 0, rIdx = 0;
       const vorTag = document.getElementById('vor-tag');
       const vorPrompt = document.getElementById('vor-prompt');
+      const vorBox = document.querySelector('.vor-card-box');
+
+      function updateVor(tagText, promptText) {
+        if (vorBox) vorBox.classList.add('is-popping');
+        setTimeout(() => {
+          vorTag.textContent = tagText;
+          vorPrompt.textContent = promptText;
+          if (vorBox) vorBox.classList.remove('is-popping');
+        }, 140);
+      }
+
       document.getElementById('vor-btn-v').addEventListener('click', () => {
         vIdx = (vIdx + 1) % verdades.length;
-        vorTag.textContent = '💬 VERDAD';
-        vorPrompt.textContent = verdades[vIdx];
+        updateVor('💬 VERDAD', verdades[vIdx]);
       });
       document.getElementById('vor-btn-r').addEventListener('click', () => {
         rIdx = (rIdx + 1) % retos.length;
-        vorTag.textContent = '⚡ RETO';
-        vorPrompt.textContent = retos[rIdx];
+        updateVor('⚡ RETO', retos[rIdx]);
       });
     })();
   </script>

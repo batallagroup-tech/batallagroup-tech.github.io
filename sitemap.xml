@@ -7,57 +7,57 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/motoficha.html</loc>
+    <loc>https://batallagroup-tech.github.io/apps/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/apps.html</loc>
+    <loc>https://batallagroup-tech.github.io/motoficha/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/empresa.html</loc>
+    <loc>https://batallagroup-tech.github.io/empresa/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/contacto.html</loc>
+    <loc>https://batallagroup-tech.github.io/contacto/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/motoficha-privacidad.html</loc>
+    <loc>https://batallagroup-tech.github.io/privacidad/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://batallagroup-tech.github.io/privacidad/motoficha/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/privacidad.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://batallagroup-tech.github.io/terminos.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://batallagroup-tech.github.io/escanear-ine-privacidad.html</loc>
+    <loc>https://batallagroup-tech.github.io/privacidad/idscan/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/myco-privacidad.html</loc>
+    <loc>https://batallagroup-tech.github.io/privacidad/myco/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://batallagroup-tech.github.io/terminos/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.50</priority>
   </url>
 </urlset>
