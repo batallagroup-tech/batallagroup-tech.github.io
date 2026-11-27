@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://batallagroup.com/sitemap.xml
+Sitemap: https://batallagroup-tech.github.io/sitemap.xml

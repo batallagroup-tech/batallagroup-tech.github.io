@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Aplicaciones — Batalla Group</title>
+  <meta name="description" content="Explora todas las aplicaciones desarrolladas por Batalla Group: MotoFicha, VoR — Verdad o Reto, Ya Voy (ecosistema delivery), IDScan y Myco (mensajería E2EE)." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060608" />
+  <link rel="canonical" href="https://batallagroup-tech.github.io/apps.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Batalla Group" />
+  <meta property="og:title" content="Portafolio de Aplicaciones | Batalla Group" />
+  <meta property="og:description" content="Catálogo oficial y hoja de ruta de las 5 aplicaciones Android de Batalla Group." />
+  <meta property="og:url" content="https://batallagroup-tech.github.io/apps.html" />
+  <meta property="og:image" content="https://batallagroup-tech.github.io/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/bg-logo-1024.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Portafolio de Aplicaciones — Batalla Group",
+        "url": "https://batallagroup-tech.github.io/apps.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://batallagroup-tech.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Apps", "item": "https://batallagroup-tech.github.io/apps.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/bg-logo-1024.png" alt="Batalla Group" class="brand-logo" width="36" height="36" />
+        <span>Batalla Group</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="empresa.html" class="nav-link">Empresa</a>
+        <a href="apps.html" class="nav-link active">Apps</a>
+        <a href="motoficha.html" class="nav-link">MotoFicha</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-open-search aria-label="Buscar en el sitio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-label">Buscar...</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar tema"></button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
+    <a href="index.html">Inicio <span>→</span></a>
+    <a href="empresa.html">Sobre la Empresa <span>→</span></a>
+    <a href="apps.html" class="active">Portafolio de Apps <span>→</span></a>
+    <a href="motoficha.html">MotoFicha <span>→</span></a>
+    <a href="contacto.html">Contacto <span>→</span></a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="sec-index">Catálogo Oficial · 5 Aplicaciones</span>
+        <h1 class="hero-title" style="font-size:clamp(2.2rem,4.4vw,3.5rem);">Portafolio de Aplicaciones</h1>
+        <p class="section-lead" style="margin-bottom:24px;">
+          Cada producto responde a una vertical específica: movilidad, entretenimiento social, logística regional, digitalización segura y comunicación cifrada.
+        </p>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar aplicaciones por estado">
+          <button type="button" class="filter-tab active" data-app-filter="all">Todas (5)</button>
+          <button type="button" class="filter-tab" data-app-filter="live">Disponibles / Beta (3)</button>
+          <button type="button" class="filter-tab" data-app-filter="dev">En Desarrollo (2)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container" style="display:flex;flex-direction:column;gap:24px;" id="apps-catalog">
+
+        <!-- 1. MOTOFICHA -->
+        <article id="motoficha" class="card spotlight-card card-moto-accent reveal" data-app-status="live" style="padding:32px;">
+          <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:28px;align-items:center;" class="app-detail-grid">
+            <div>
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+                <img src="assets/img/motoficha-icon.png" alt="MotoFicha" style="width:52px;height:52px;border-radius:14px;" />
+                <div>
+                  <h2 style="font-size:1.55rem;">MotoFicha</h2>
+                  <span style="font-size:.85rem;color:var(--text-muted);">Automotriz & Mantenimiento · Kotlin / Compose</span>
+                </div>
+                <span class="badge badge-moto">v1.2.2 · App Estrella</span>
+              </div>
+              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:18px;">
+                Gestión técnica completa para tu motocicleta: catálogo precargado con más de 450 modelos (Italika, Honda, Yamaha, Vento, Bajaj, Suzuki y más), motor dual de recordatorios por kilómetros y días, control de combustible en km/L, checklist pre-rodada, billetera de documentos 100% offline, exportación PDF y respaldo cifrado AES-256 en Google Drive.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="motoficha.html" class="btn btn-moto btn-sm">Explorar MotoFicha →</a>
+                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.motoficha" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Google Play ↗</a>
+                <a href="motoficha-privacidad.html" class="btn btn-ghost btn-sm">Privacidad</a>
+              </div>
+            </div>
+            <div class="phone-frame" style="width:190px;">
+              <img src="assets/img/motoficha-dashboard.webp" alt="Vista Dashboard MotoFicha" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. VOR -->
+        <article id="vor" class="card spotlight-card reveal" data-app-status="live" style="padding:32px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:1.45rem;">VoR — Verdad o Reto</h2>
+              <span style="font-size:.85rem;color:var(--text-muted);">Entretenimiento Social · Android Nativo</span>
+            </div>
+            <span class="badge badge-rose"><span class="status-dot"></span> Producción Play Store</span>
+          </div>
+          <p style="color:var(--text-secondary);line-height:1.72;max-width:780px;margin-bottom:18px;">
+            Reinvención moderna del clásico juego de mesa y fiesta para dispositivos Android. Incluye múltiples categorías de intensidad (Familiar, Amigos y Fiesta), dinámica multijugador local en un solo dispositivo, diseño oscuro de alto contraste y funcionamiento 100% offline.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Descargar en Google Play ↗</a>
+            <a href="privacidad.html" class="btn btn-ghost btn-sm">Política de Privacidad</a>
+          </div>
+        </article>
+
+        <!-- 3. YA VOY -->
+        <article id="yavoy" class="card spotlight-card reveal" data-app-status="dev" style="padding:32px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:1.45rem;">Ya Voy — Plataforma de Delivery Local</h2>
+              <span style="font-size:.85rem;color:var(--text-muted);">Logística & Comercio Regional · Suite de 3 Apps</span>
+            </div>
+            <span class="badge badge-emerald">En Desarrollo</span>
+          </div>
+          <p style="color:var(--text-secondary);line-height:1.72;max-width:780px;margin-bottom:18px;">
+            Infraestructura logística diseñada específicamente para municipios, ciudades medianas y zonas semiurbanas de México donde las grandes plataformas tradicionales no operan o cobran comisiones prohibitivas. Se compone de tres aplicaciones sincronizadas en tiempo real:
+          </p>
+          <div class="grid-3" style="margin-bottom:20px;">
+            <div class="result-box"><strong>Ya Voy Usuario</strong><div style="font-size:.84rem;color:var(--text-muted);margin-top:4px;">Exploración de comercios locales, carrito y seguimiento de entrega.</div></div>
+            <div class="result-box"><strong>Ya Voy Repartidor</strong><div style="font-size:.84rem;color:var(--text-muted);margin-top:4px;">Aceptación de órdenes cercanas, rutas y control de ganancias.</div></div>
+            <div class="result-box"><strong>Ya Voy Negocios</strong><div style="font-size:.84rem;color:var(--text-muted);margin-top:4px;">Gestión de menú, horarios, recepción de pedidos y despacho.</div></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-primary btn-sm" data-notify="Ya Voy — Lanzamiento Regional">Notificarme al lanzar</button>
+            <a href="terminos.html" class="btn btn-ghost btn-sm">Términos de Plataforma</a>
+          </div>
+        </article>
+
+        <!-- 4. IDSCAN -->
+        <article id="idscan" class="card spotlight-card reveal" data-app-status="live" style="padding:32px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:1.45rem;">IDScan: Escáner de Tarjetas 1:1</h2>
+              <span style="font-size:.85rem;color:var(--text-muted);">Utilidades & Privacidad · Procesamiento En Dispositivo</span>
+            </div>
+            <span class="badge badge-sky">100% On-Device</span>
+          </div>
+          <p style="color:var(--text-secondary);line-height:1.72;max-width:780px;margin-bottom:18px;">
+            Aplicación enfocada en capturar frente y reverso de identificaciones, licencias o tarjetas oficiales en proporción 1:1 lista para imprimir o exportar, garantizando que las imágenes sensibles jamás salgan del teléfono del usuario.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-notify="IDScan — Enlace Google Play">Solicitar Acceso / Aviso</button>
+            <a href="escanear-ine-privacidad.html" class="btn btn-ghost btn-sm">Política de Privacidad IDScan</a>
+          </div>
+        </article>
+
+        <!-- 5. MYCO -->
+        <article id="myco" class="card spotlight-card reveal" data-app-status="dev" style="padding:32px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:1.45rem;">Myco — Mensajería Privada Descentralizada</h2>
+              <span style="font-size:.85rem;color:var(--text-muted);">Comunicación Segura · Bluetooth Mesh & Nostr</span>
+            </div>
+            <span class="badge badge-emerald">Cifrado E2EE · Desarrollo</span>
+          </div>
+          <p style="color:var(--text-secondary);line-height:1.72;max-width:780px;margin-bottom:18px;">
+            Cliente de mensajería privada sin servidores centrales ni registro telefónico obligatorio. Combina comunicación local de proximidad vía redes Mesh por Bluetooth Low Energy (BLE) con relevos descentralizados sobre el protocolo abierto Nostr y cifrado de extremo a extremo.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-notify="Myco — Pruebas Alfa/Beta">Unirme a Lista de Pruebas</button>
+            <a href="myco-privacidad.html" class="btn btn-ghost btn-sm">Política de Privacidad Myco</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Estado y Hoja de Ruta -->
+    <section class="section section-rule">
+      <div class="container">
+        <div style="margin-bottom:28px;">
+          <span class="sec-index">Estado del Ecosistema</span>
+          <h2 class="section-title">Matriz transparente de disponibilidad.</h2>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Aplicación</th>
+                <th>Categoría</th>
+                <th>Plataforma</th>
+                <th>Estado Actual</th>
+                <th>Privacidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MotoFicha</strong></td>
+                <td>Movilidad / Automotriz</td>
+                <td>Android (Kotlin)</td>
+                <td><span class="badge badge-moto">v1.2.2 · Activa / Beta</span></td>
+                <td><a href="motoficha-privacidad.html" style="text-decoration:underline;">Ver política</a></td>
+              </tr>
+              <tr>
+                <td><strong>VoR — Verdad o Reto</strong></td>
+                <td>Entretenimiento</td>
+                <td>Android</td>
+                <td><span class="badge badge-rose">Producción Play Store</span></td>
+                <td><a href="privacidad.html" style="text-decoration:underline;">General</a></td>
+              </tr>
+              <tr>
+                <td><strong>IDScan</strong></td>
+                <td>Digitalización Local</td>
+                <td>Android</td>
+                <td><span class="badge badge-sky">En Dispositivo</span></td>
+                <td><a href="escanear-ine-privacidad.html" style="text-decoration:underline;">Ver política</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ya Voy</strong></td>
+                <td>Logística / Delivery (3 apps)</td>
+                <td>Android</td>
+                <td><span class="badge badge-emerald">Desarrollo Activo</span></td>
+                <td><a href="privacidad.html" style="text-decoration:underline;">General</a></td>
+              </tr>
+              <tr>
+                <td><strong>Myco</strong></td>
+                <td>Mensajería E2EE Mesh/Nostr</td>
+                <td>Android</td>
+                <td><span class="badge badge-emerald">Desarrollo Activo</span></td>
+                <td><a href="myco-privacidad.html" style="text-decoration:underline;">Ver política</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Batalla Group · <a href="index.html" style="text-decoration:underline;">Inicio</a></span>
+        <span><a href="empresa.html">Empresa</a> · <a href="motoficha.html">MotoFicha</a> · <a href="contacto.html">Contacto</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-app-filter]');
+      const cards = document.querySelectorAll('#apps-catalog [data-app-status]');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const f = tab.getAttribute('data-app-filter');
+          tabs.forEach(t => t.classList.toggle('active', t === tab));
+          cards.forEach(c => {
+            c.style.display = (f === 'all' || c.getAttribute('data-app-status') === f) ? 'block' : 'none';
+          });
+        });
+      });
+
+      const mfGrid = document.querySelector('.app-detail-grid');
+      function resizeGrid() {
+        if (mfGrid) mfGrid.style.gridTemplateColumns = window.innerWidth < 760 ? '1fr' : '1.35fr 0.65fr';
+      }
+      resizeGrid();
+      window.addEventListener('resize', resizeGrid);
+    })();
+  </script>
+</body>
+</html>
