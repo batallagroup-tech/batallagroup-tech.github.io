@@ -300,6 +300,11 @@
     document.body.prepend(bar);
 
     const heroEmblem = document.querySelector('.hero-emblem');
+    const heroCentered = document.querySelector('.hero-centered');
+    const stageEl = document.getElementById('showcase-stage') || document.querySelector('.showcase-stage');
+    const studioGlow = document.querySelector('.studio-glow');
+    const revealEls = document.querySelectorAll('.reveal, [data-reveal]');
+    let io = null;
     let ticking = false;
 
     function updateScrollEffects() {
@@ -309,9 +314,34 @@
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
 
-      if (heroEmblem && !prefersReducedMotion && window.innerWidth >= 820) {
-        const y = Math.min(220, window.scrollY);
-        heroEmblem.style.translate = `0px ${(y * 0.08).toFixed(1)}px`;
+      if (!prefersReducedMotion && window.innerWidth >= 821) {
+        if (heroEmblem) {
+          const y = Math.min(260, window.scrollY);
+          heroEmblem.style.translate = `0px ${(y * 0.1).toFixed(1)}px`;
+        }
+        if (heroCentered) {
+          const heroSpan = Math.max(260, Math.min(540, window.innerHeight * 0.72));
+          const heroP = Math.min(1, Math.max(0, window.scrollY / heroSpan));
+          heroCentered.style.setProperty('--hero-p', heroP.toFixed(3));
+        }
+        if (stageEl) {
+          const sr = stageEl.getBoundingClientRect();
+          const startTop = window.innerHeight * 0.98;
+          const endTop = window.innerHeight * 0.34;
+          const stageP = Math.min(1, Math.max(0, (startTop - sr.top) / Math.max(1, startTop - endTop)));
+          stageEl.style.setProperty('--stage-p', stageP.toFixed(3));
+        }
+      } else if (stageEl) {
+        stageEl.style.setProperty('--stage-p', '1');
+      }
+
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible')) {
+            el.classList.add('visible');
+            if (io) io.unobserve(el);
+          }
+        });
       }
     }
 
@@ -325,25 +355,24 @@
 
     document.querySelectorAll('[data-stagger]').forEach(group => {
       group.querySelectorAll('.reveal, [data-reveal]').forEach((child, idx) => {
-        child.style.setProperty('--reveal-delay', `${Math.min(idx * 85, 340)}ms`);
+        child.style.setProperty('--reveal-delay', `${Math.min(idx * 120, 480)}ms`);
       });
     });
 
-    const revealEls = document.querySelectorAll('.reveal, [data-reveal]');
     if (revealEls.length) {
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach(el => el.classList.add('visible'));
       } else {
-        const io = new IntersectionObserver((entries) => {
+        io = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+        }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
         revealEls.forEach(el => {
-          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('visible');
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.55) el.classList.add('visible');
           else io.observe(el);
         });
       }
@@ -351,20 +380,26 @@
 
     if (hasFinePointer && !prefersReducedMotion) {
       document.addEventListener('pointermove', (e) => {
+        if (studioGlow) {
+          const gx = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1);
+          const gy = ((e.clientY / Math.max(1, window.innerHeight)) * 55).toFixed(1);
+          studioGlow.style.setProperty('--gx', gx + '%');
+          studioGlow.style.setProperty('--gy', gy + '%');
+        }
         const card = e.target.closest('.card');
         if (card) {
           const cr = card.getBoundingClientRect();
           card.style.setProperty('--mx', (e.clientX - cr.left) + 'px');
           card.style.setProperty('--my', (e.clientY - cr.top) + 'px');
         }
-      });
+      }, { passive: true });
 
       document.querySelectorAll('.tilt-target').forEach(el => {
         el.addEventListener('pointermove', (e) => {
           const rect = el.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width - 0.5;
           const py = (e.clientY - rect.top) / rect.height - 0.5;
-          el.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+          el.style.transform = `perspective(900px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
         });
         el.addEventListener('pointerleave', () => { el.style.transform = ''; });
       });
