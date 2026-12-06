@@ -55,18 +55,6 @@
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://batallagroup-tech.github.io/privacidad/idscan/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
-    <loc>https://batallagroup-tech.github.io/privacidad/myco/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
     <loc>https://batallagroup-tech.github.io/terminos/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>

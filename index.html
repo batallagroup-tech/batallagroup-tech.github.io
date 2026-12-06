@@ -127,26 +127,23 @@
       </div>
     </section>
 
-    <!-- ══ BANDA 2: CARRUSEL INTERACTIVO ESCALABLE ══ -->
+    <!-- ══ BANDA 2: CARRUSEL INTERACTIVO — APLICACIONES ══ -->
     <section id="productos" class="section section-rule">
       <div class="container">
         <div class="carousel-header" data-reveal>
           <div>
-            <h2 class="section-title" style="margin-bottom:8px;">Lo que estamos construyendo</h2>
-            <p class="section-lead">Explora cada producto directamente desde nuestro visor interactivo o visita el catálogo completo.</p>
+            <h2 class="section-title" style="margin-bottom:8px;">Aplicaciones</h2>
+            <p class="section-lead">Explora cada aplicación directamente desde nuestro visor interactivo o visita el catálogo completo.</p>
           </div>
           <div class="carousel-nav">
             <div class="carousel-tabs" role="tablist" aria-label="Selector de aplicaciones">
-              <span class="carousel-slider-pill" id="carousel-slider-pill" aria-hidden="true"></span>
+              <span class="carousel-slider-pill" aria-hidden="true"></span>
               <button type="button" class="carousel-tab active" data-stage="0">MotoFicha</button>
-              <button type="button" class="carousel-tab" data-stage="1">VoR</button>
-              <button type="button" class="carousel-tab" data-stage="2">Ya Voy</button>
-              <button type="button" class="carousel-tab" data-stage="3">IDScan</button>
-              <button type="button" class="carousel-tab" data-stage="4">Myco</button>
+              <button type="button" class="carousel-tab" data-stage="1">Ya Voy</button>
             </div>
             <div style="display:flex;gap:6px;">
-              <button type="button" class="icon-btn" id="stage-prev" aria-label="Aplicación anterior">←</button>
-              <button type="button" class="icon-btn" id="stage-next" aria-label="Siguiente aplicación">→</button>
+              <button type="button" class="icon-btn" data-stage-prev aria-label="Aplicación anterior">←</button>
+              <button type="button" class="icon-btn" data-stage-next aria-label="Siguiente aplicación">→</button>
             </div>
           </div>
         </div>
@@ -171,10 +168,10 @@
                 Tu moto bajo control técnico total. Centraliza recordatorios de servicio por kilómetros y días, especificaciones de más de 450 modelos, consumo real de gasolina y tus documentos sin necesidad de conexión.
               </p>
               <div class="screen-pills" aria-label="Pantallas de MotoFicha">
-                <button type="button" class="screen-pill active" data-mf-shot="/assets/img/motoficha-dashboard.webp">Dashboard</button>
-                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-ficha.webp">Ficha Técnica</button>
-                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-bitacora.webp">Bitácora</button>
-                <button type="button" class="screen-pill" data-mf-shot="/assets/img/motoficha-garaje.webp">Garaje</button>
+                <button type="button" class="screen-pill active" data-shot="/assets/img/motoficha-dashboard.webp" data-target="home-mf-img">Dashboard</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/motoficha-ficha.webp" data-target="home-mf-img">Ficha Técnica</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/motoficha-bitacora.webp" data-target="home-mf-img">Bitácora</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/motoficha-garaje.webp" data-target="home-mf-img">Garaje</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="/motoficha/" class="btn btn-moto">Ver MotoFicha →</a>
@@ -183,96 +180,31 @@
             </div>
           </div>
 
-          <!-- SLIDE 1: VOR -->
+          <!-- SLIDE 1: YA VOY -->
           <div class="stage-slide" data-slide-idx="1">
-            <div>
-              <div class="phone-float-wrap">
-                <div class="phone-bezel tilt-target">
-                  <div class="phone-screen-mock vor-screen">
-                  <div class="phone-island"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <strong style="font-size:1.15rem;color:#FFFFFF;">VoR 🔥</strong>
-                    <span style="font-size:.66rem;padding:3px 8px;border-radius:999px;background:rgba(244,63,94,0.22);color:#FDA4AF;font-weight:700;">Modo Fiesta</span>
-                  </div>
-                  <div class="vor-card-box">
-                    <div id="vor-tag" style="font-size:.65rem;letter-spacing:.1em;font-weight:700;color:#FB7185;margin-bottom:8px;">⚡ RETO · RONDA 08</div>
-                    <p id="vor-prompt" style="font-size:.82rem;line-height:1.5;color:#F8FAFC;min-height:76px;display:flex;align-items:center;justify-content:center;">
-                      “Envía un mensaje de voz cantando el coro de tu canción favorita a la última persona con la que hablaste.”
-                    </p>
-                  </div>
-                  <div class="vor-btn-row">
-                    <button type="button" class="vor-action-btn" id="vor-btn-v" style="background:rgba(255,255,255,0.12);color:#FFFFFF;">💬 VERDAD</button>
-                    <button type="button" class="vor-action-btn" id="vor-btn-r" style="background:#F43F5E;color:#FFFFFF;">🔥 RETO</button>
-                  </div>
-                  <div style="text-align:center;font-size:.66rem;color:rgba(255,255,255,0.45);margin-top:10px;">Pulsa Verdad o Reto para probar</div>
-                </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide-copy">
-              <span class="badge badge-rose" style="margin-bottom:14px;">Disponible en Google Play</span>
-              <h3 style="font-size:2rem;margin-bottom:12px;">VoR — Verdad o Reto</h3>
-              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
-                El juego social clásico diseñado para animar fiestas y reuniones al instante. Incluye cientos de retos y verdades organizados por intensidad, sin registros molestos ni necesidad de internet.
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary">Descargar en Google Play ↗</a>
-                <a href="/apps/#vor" class="btn btn-secondary">Detalles</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- SLIDE 2: YA VOY -->
-          <div class="stage-slide" data-slide-idx="2">
-            <div class="trio-phones" aria-label="Vista del ecosistema de 3 aplicaciones Ya Voy">
+            <div class="trio-phones" aria-label="Capturas reales del ecosistema Ya Voy: Restaurante, Usuario y Repartidor">
               <div class="trio-unit trio-left">
-                <div class="trio-inner" style="background:#0F172A;">
-                  <div style="display:flex;justify-content:space-between;color:#10B981;font-weight:700;margin-bottom:8px;">
-                    <span>🏪 NEGOCIOS</span><span>EN VIVO</span>
-                  </div>
-                  <div style="background:rgba(255,255,255,0.06);padding:8px;border-radius:8px;margin-bottom:8px;">
-                    <strong>Orden #1042</strong>
-                    <div style="color:#94A3B8;margin-top:2px;">2x Tacos · $90</div>
-                    <div style="background:#10B981;color:#052E16;text-align:center;padding:4px;border-radius:5px;font-weight:700;margin-top:6px;">ACEPTAR</div>
-                  </div>
-                  <div style="margin-top:auto;color:#94A3B8;padding:6px;background:rgba(255,255,255,0.04);border-radius:6px;">Hoy: $1,450 MXN</div>
+                <div class="trio-inner">
+                  <img src="/assets/img/yavoy-negocios.webp" alt="Captura real de Ya Voy Restaurante" />
                 </div>
               </div>
               <div class="trio-unit trio-center">
-                <div class="trio-inner" style="background:#0B0F19;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.08);">
-                    <div><div style="font-size:8px;color:#94A3B8;">Entregar en</div><strong>Mi Ubicación 📍</strong></div>
-                    <div style="width:18px;height:18px;border-radius:50%;background:#9C0D38;display:grid;place-items:center;font-size:9px;">👤</div>
-                  </div>
-                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0;">
-                    <div style="background:#9C0D38;border-radius:8px;padding:8px 2px;text-align:center;font-weight:700;">🍔<br>Comida</div>
-                    <div style="background:#1E293B;border-radius:8px;padding:8px 2px;text-align:center;color:#94A3B8;">🏪<br>Tienda</div>
-                    <div style="background:#1E293B;border-radius:8px;padding:8px 2px;text-align:center;color:#94A3B8;">📦<br>Envíos</div>
-                  </div>
-                  <div style="background:#1E293B;border-radius:10px;padding:8px;">
-                    <div style="display:flex;justify-content:space-between;"><strong>Taquería Central</strong><span style="color:#FBBF24;">★ 4.8</span></div>
-                    <div style="color:#94A3B8;margin-top:2px;">20–30 min · Envío $15</div>
-                  </div>
-                  <div style="margin-top:auto;display:flex;justify-content:space-around;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);color:#94A3B8;font-weight:700;">
-                    <span style="color:#FF4D6D;">YA VOY</span><span>PEDIDOS</span><span>PERFIL</span>
-                  </div>
+                <div class="trio-inner">
+                  <img src="/assets/img/yavoy-usuario.webp" alt="Captura real de Ya Voy Usuario" />
                 </div>
               </div>
               <div class="trio-unit trio-right">
-                <div class="trio-inner" style="background:#0F172A;">
-                  <div style="display:flex;justify-content:space-between;color:#38BDF8;font-weight:700;margin-bottom:8px;">
-                    <span>🛵 REPARTO</span><span style="color:#10B981;">ACTIVO</span>
-                  </div>
-                  <div style="background:#1E293B;flex:1;border-radius:8px;display:grid;place-items:center;padding:6px;text-align:center;margin-bottom:8px;">
-                    <span style="background:#9C0D38;padding:4px 8px;border-radius:999px;font-weight:700;">📍 Recoger 1.2 km</span>
-                  </div>
-                  <div style="background:rgba(255,255,255,0.05);padding:6px;border-radius:6px;color:#10B981;font-weight:700;">Ganancia: $42 MXN</div>
+                <div class="trio-inner">
+                  <img src="/assets/img/yavoy-repartidor.webp" alt="Captura real de Ya Voy Repartidor" />
                 </div>
               </div>
             </div>
 
             <div class="slide-copy">
-              <span class="badge badge-rose" style="margin-bottom:14px;">Próximamente · 3 Apps</span>
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                <img src="/assets/img/yavoy-icon.png" alt="Ya Voy" style="width:48px;height:48px;border-radius:12px;" />
+                <span class="badge badge-rose">Próximamente · 3 Apps</span>
+              </div>
               <h3 style="font-size:2rem;margin-bottom:12px;">Ya Voy</h3>
               <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
                 Red de entregas locales que conecta a clientes, comercios y repartidores en un ecosistema ágil y justo diseñado para ciudades y comunidades en crecimiento.
@@ -284,92 +216,100 @@
             </div>
           </div>
 
-          <!-- SLIDE 3: IDSCAN -->
-          <div class="stage-slide" data-slide-idx="3">
+        </div>
+
+        <div style="text-align:center;margin-top:24px;">
+          <a href="/apps/" class="btn btn-ghost btn-sm">Explorar todas las aplicaciones →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BANDA 2B: BATALLA GAMES ══ -->
+    <section id="batalla-games" class="section section-rule">
+      <div class="container">
+        <div class="carousel-header" data-reveal>
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Batalla Games</h2>
+            <p class="section-lead">Nuestra división de videojuegos para móvil: experiencias sociales y puzzle-horror diseñadas en casa.</p>
+          </div>
+          <div class="carousel-nav">
+            <div class="carousel-tabs" role="tablist" aria-label="Selector de Batalla Games">
+              <span class="carousel-slider-pill" aria-hidden="true"></span>
+              <button type="button" class="carousel-tab active" data-stage="0">VoR — Verdad o Reto</button>
+              <button type="button" class="carousel-tab" data-stage="1">¿Sigues Dormido?</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="icon-btn" data-stage-prev aria-label="Juego anterior">←</button>
+              <button type="button" class="icon-btn" data-stage-next aria-label="Siguiente juego">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-stage" id="games-stage" data-accent="vor" data-reveal>
+          <!-- GAME SLIDE 0: VOR -->
+          <div class="stage-slide active" data-slide-idx="0">
             <div>
               <div class="phone-float-wrap">
                 <div class="phone-bezel tilt-target">
-                  <div class="phone-screen-mock" style="background:#0F172A;">
-                  <div class="phone-island"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <strong style="font-size:.95rem;">IDScan 1:1</strong>
-                    <span style="font-size:.66rem;color:#38BDF8;font-weight:700;">Escala Real</span>
-                  </div>
-                  <div style="background:#FFFFFF;color:#0F172A;border-radius:14px;flex:1;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px;">
-                    <div style="border:1.5px dashed #94A3B8;border-radius:8px;padding:14px 8px;text-align:center;">
-                      <div style="font-size:.7rem;font-weight:700;color:#0284C7;">CARÁTULA FRENTE</div>
-                      <div style="height:6px;background:#E2E8F0;border-radius:4px;margin:8px 18px 4px;"></div>
-                      <div style="height:6px;background:#E2E8F0;border-radius:4px;margin:0 28px;"></div>
-                    </div>
-                    <div style="border:1.5px dashed #94A3B8;border-radius:8px;padding:14px 8px;text-align:center;">
-                      <div style="font-size:.7rem;font-weight:700;color:#475569;">CARÁTULA REVERSO</div>
-                      <div style="height:6px;background:#E2E8F0;border-radius:4px;margin:8px 14px 4px;"></div>
-                      <div style="height:6px;background:#CBD5E1;border-radius:4px;margin:0 24px;"></div>
-                    </div>
-                  </div>
-                  <div style="background:#0284C7;color:#FFFFFF;text-align:center;padding:8px;border-radius:10px;font-size:.74rem;font-weight:700;margin-top:10px;">Exportar Hoja Lista</div>
-                </div>
+                  <img id="home-vor-img" src="/assets/img/vor-turno.webp" alt="Captura real de VoR — Verdad o Reto" class="real-screen" />
                 </div>
               </div>
             </div>
             <div class="slide-copy">
-              <span class="badge badge-sky" style="margin-bottom:14px;">Próximamente</span>
-              <h3 style="font-size:2rem;margin-bottom:12px;">IDScan: Escáner de Tarjetas</h3>
-              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
-                Captura frente y reverso de credenciales en tamaño real listas para imprimir o guardar, manteniendo tus documentos siempre contigo sin subir imágenes a terceros.
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                <img src="/assets/img/vor-icon.png" alt="VoR — Verdad o Reto" style="width:48px;height:48px;border-radius:12px;" />
+                <span class="badge badge-rose">Batalla Games · Google Play</span>
+              </div>
+              <h3 style="font-size:2rem;margin-bottom:12px;">VoR — Verdad o Reto</h3>
+              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:8px;">
+                El juego social definitivo para animar fiestas y reuniones al instante. Más de 3,600 verdades y retos en 13 modos por intensidad, sin registros ni conexión a internet.
               </p>
+              <div class="screen-pills vor-pills" aria-label="Pantallas de VoR">
+                <button type="button" class="screen-pill active" data-shot="/assets/img/vor-turno.webp" data-target="home-vor-img">Juego</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/vor-reto.webp" data-target="home-vor-img">Reto</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/vor-modos.webp" data-target="home-vor-img">Modos</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/vor-jugadores.webp" data-target="home-vor-img">Jugadores</button>
+              </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="button" class="btn btn-primary" data-notify="IDScan">Notificarme al lanzar</button>
-                <a href="/privacidad/idscan/" class="btn btn-secondary">Política de Privacidad</a>
+                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary">Descargar en Google Play ↗</a>
+                <a href="/apps/#vor" class="btn btn-secondary">Detalles</a>
               </div>
             </div>
           </div>
 
-          <!-- SLIDE 4: MYCO -->
-          <div class="stage-slide" data-slide-idx="4">
+          <!-- GAME SLIDE 1: SIGUES DORMIDO (HORIZONTAL) -->
+          <div class="stage-slide" data-slide-idx="1">
             <div>
               <div class="phone-float-wrap">
-                <div class="phone-bezel tilt-target">
-                  <div class="phone-screen-mock" style="background:#06120E;">
-                  <div class="phone-island"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(16,185,129,0.2);margin-bottom:12px;">
-                    <strong style="font-size:.95rem;">Myco</strong>
-                    <span style="font-size:.66rem;color:#34D399;font-weight:700;">🔒 Privado</span>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
-                    <div style="align-self:flex-start;background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:12px 12px 12px 4px;font-size:.74rem;max-width:85%;">
-                      Canal verificado de extremo a extremo.
-                    </div>
-                    <div style="align-self:flex-end;background:#059669;color:#FFFFFF;padding:8px 10px;border-radius:12px 12px 4px 12px;font-size:.74rem;max-width:85%;">
-                      Sin número telefónico ni rastreo central.
-                    </div>
-                    <div style="align-self:flex-start;background:rgba(255,255,255,0.08);padding:8px 10px;border-radius:12px 12px 12px 4px;font-size:.74rem;max-width:85%;">
-                      Conexión directa aun sin red móvil.
-                    </div>
-                  </div>
-                  <div style="background:rgba(255,255,255,0.06);padding:8px 10px;border-radius:999px;font-size:.72rem;color:#94A3B8;display:flex;justify-content:space-between;">
-                    <span>Escribir mensaje cifrado...</span><span style="color:#34D399;">➤</span>
-                  </div>
-                </div>
+                <div class="landscape-bezel tilt-target">
+                  <img id="home-sd-img" src="/assets/img/sigues-menu.webp" alt="Captura real horizontal de ¿Sigues Dormido?" class="landscape-screen" />
                 </div>
               </div>
             </div>
             <div class="slide-copy">
-              <span class="badge badge-emerald" style="margin-bottom:14px;">Próximamente</span>
-              <h3 style="font-size:2rem;margin-bottom:12px;">Myco</h3>
-              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:24px;">
-                Mensajería privada enfocada en comunicación directa y cifrada sin depender de servidores centrales ni exigir tu número telefónico personal.
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                <img src="/assets/img/sigues-dormido-icon.png" alt="¿Sigues Dormido?" style="width:48px;height:48px;border-radius:12px;" />
+                <span class="badge badge-violet">Batalla Games · Próximamente</span>
+              </div>
+              <h3 style="font-size:2rem;margin-bottom:12px;">¿Sigues Dormido?</h3>
+              <p style="color:var(--text-secondary);line-height:1.72;margin-bottom:8px;">
+                Puzzle-horror horizontal en primera persona sobre despertar de un bucle de pesadillas. Detecta anomalías en la habitación, administra tu lucidez y resiste hasta el amanecer.
               </p>
+              <div class="screen-pills dormido-pills" aria-label="Pantallas de ¿Sigues Dormido?">
+                <button type="button" class="screen-pill active" data-shot="/assets/img/sigues-menu.webp" data-target="home-sd-img">Menú Principal</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/sigues-juego.webp" data-target="home-sd-img">Habitación 3D</button>
+                <button type="button" class="screen-pill" data-shot="/assets/img/sigues-mapa.webp" data-target="home-sd-img">Mapa</button>
+              </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="button" class="btn btn-primary" data-notify="Myco">Notificarme al lanzar</button>
-                <a href="/privacidad/myco/" class="btn btn-secondary">Política de Privacidad</a>
+                <button type="button" class="btn btn-primary" data-notify="¿Sigues Dormido? — Batalla Games">Notificarme al lanzar</button>
+                <a href="/apps/#sigues-dormido" class="btn btn-secondary">Detalles</a>
               </div>
             </div>
           </div>
         </div>
 
         <div style="text-align:center;margin-top:24px;">
-          <a href="/apps/" class="btn btn-ghost btn-sm">Explorar todo el catálogo y vista rápida →</a>
+          <a href="/apps/#batalla-games" class="btn btn-ghost btn-sm">Ver todo Batalla Games en el catálogo →</a>
         </div>
       </div>
     </section>
@@ -448,92 +388,68 @@
   <script src="/assets/site.js"></script>
   <script>
     (function () {
-      const stage = document.getElementById('showcase-stage');
-      const tabs = document.querySelectorAll('.carousel-tab[data-stage]');
-      const sliderPill = document.getElementById('carousel-slider-pill');
-      const slides = document.querySelectorAll('.stage-slide[data-slide-idx]');
-      const accents = ['moto', 'vor', 'yavoy', 'idscan', 'myco'];
-      let cur = 0;
+      function initShowcase(sectionSelector, accents) {
+        const section = document.querySelector(sectionSelector);
+        if (!section) return;
+        const stage = section.querySelector('.showcase-stage');
+        const tabs = section.querySelectorAll('.carousel-tab[data-stage]');
+        const sliderPill = section.querySelector('.carousel-slider-pill');
+        const slides = section.querySelectorAll('.stage-slide[data-slide-idx]');
+        const prevBtn = section.querySelector('[data-stage-prev]');
+        const nextBtn = section.querySelector('[data-stage-next]');
+        let cur = 0;
 
-      function syncPill() {
-        const activeTab = tabs[cur];
-        if (!activeTab || !sliderPill) return;
-        sliderPill.style.width = activeTab.offsetWidth + 'px';
-        sliderPill.style.height = activeTab.offsetHeight + 'px';
-        sliderPill.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
-      }
+        function syncPill() {
+          const activeTab = tabs[cur];
+          if (!activeTab || !sliderPill) return;
+          sliderPill.style.width = activeTab.offsetWidth + 'px';
+          sliderPill.style.height = activeTab.offsetHeight + 'px';
+          sliderPill.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
+        }
 
-      function setStage(idx) {
-        const nextIdx = (idx + slides.length) % slides.length;
-        const isPrev = idx < cur && !(cur === slides.length - 1 && idx === 0);
-        cur = nextIdx;
+        function setStage(idx) {
+          const nextIdx = (idx + slides.length) % slides.length;
+          const isPrev = idx < cur && !(cur === slides.length - 1 && idx === 0);
+          cur = nextIdx;
 
-        if (stage) stage.setAttribute('data-accent', accents[cur] || 'moto');
-        tabs.forEach(t => t.classList.toggle('active', Number(t.dataset.stage) === cur));
-        slides.forEach(s => {
-          const isTarget = Number(s.dataset.slideIdx) === cur;
-          s.classList.remove('active', 'dir-prev');
-          if (isTarget) {
-            void s.offsetWidth;
-            if (isPrev) s.classList.add('dir-prev');
-            s.classList.add('active');
-          }
-        });
+          if (stage) stage.setAttribute('data-accent', accents[cur] || accents[0]);
+          tabs.forEach(t => t.classList.toggle('active', Number(t.dataset.stage) === cur));
+          slides.forEach(s => {
+            const isTarget = Number(s.dataset.slideIdx) === cur;
+            s.classList.remove('active', 'dir-prev');
+            if (isTarget) {
+              void s.offsetWidth;
+              if (isPrev) s.classList.add('dir-prev');
+              s.classList.add('active');
+            }
+          });
+          syncPill();
+        }
+
+        tabs.forEach(t => t.addEventListener('click', () => setStage(Number(t.dataset.stage))));
+        if (prevBtn) prevBtn.addEventListener('click', () => setStage(cur - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => setStage(cur + 1));
+        window.addEventListener('resize', syncPill);
         syncPill();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncPill);
       }
 
-      tabs.forEach(t => t.addEventListener('click', () => setStage(Number(t.dataset.stage))));
-      document.getElementById('stage-prev').addEventListener('click', () => setStage(cur - 1));
-      document.getElementById('stage-next').addEventListener('click', () => setStage(cur + 1));
-      window.addEventListener('resize', syncPill);
-      syncPill();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncPill);
+      initShowcase('#productos', ['moto', 'yavoy']);
+      initShowcase('#batalla-games', ['vor', 'dormido']);
 
-      const mfImg = document.getElementById('home-mf-img');
-      document.querySelectorAll('.screen-pill[data-mf-shot]').forEach(btn => {
+      document.querySelectorAll('.screen-pill[data-shot][data-target]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const nextSrc = btn.getAttribute('data-mf-shot');
-          document.querySelectorAll('.screen-pill[data-mf-shot]').forEach(b => b.classList.toggle('active', b === btn));
-          if (!mfImg) return;
-          mfImg.classList.add('is-switching');
+          const targetId = btn.getAttribute('data-target');
+          const nextSrc = btn.getAttribute('data-shot');
+          const targetImg = document.getElementById(targetId);
+          document.querySelectorAll(`.screen-pill[data-target="${targetId}"]`).forEach(b => b.classList.toggle('active', b === btn));
+          if (!targetImg) return;
+          targetImg.classList.add('is-switching');
           setTimeout(() => {
-            mfImg.src = nextSrc;
-            mfImg.classList.remove('is-switching');
+            targetImg.src = nextSrc;
+            targetImg.classList.remove('is-switching');
           }, 140);
         });
-      });
-
-      const verdades = [
-        '“¿Cuál ha sido la excusa más absurda que has usado para cancelar un plan?”',
-        '“¿Qué es lo primero que notas en una persona al conocerla?”',
-        '“¿Cuál fue la última búsqueda penosa en tu historial?”'
-      ];
-      const retos = [
-        '“Envía un mensaje de voz cantando el coro de tu canción favorita a la última persona con la que hablaste.”',
-        '“Deja que la persona a tu derecha escriba una historia de 5 palabras en tu teléfono.”',
-        '“Imita durante 20 segundos a alguien presente en la mesa.”'
-      ];
-      let vIdx = 0, rIdx = 0;
-      const vorTag = document.getElementById('vor-tag');
-      const vorPrompt = document.getElementById('vor-prompt');
-      const vorBox = document.querySelector('.vor-card-box');
-
-      function updateVor(tagText, promptText) {
-        if (vorBox) vorBox.classList.add('is-popping');
-        setTimeout(() => {
-          vorTag.textContent = tagText;
-          vorPrompt.textContent = promptText;
-          if (vorBox) vorBox.classList.remove('is-popping');
-        }, 140);
-      }
-
-      document.getElementById('vor-btn-v').addEventListener('click', () => {
-        vIdx = (vIdx + 1) % verdades.length;
-        updateVor('💬 VERDAD', verdades[vIdx]);
-      });
-      document.getElementById('vor-btn-r').addEventListener('click', () => {
-        rIdx = (rIdx + 1) % retos.length;
-        updateVor('⚡ RETO', retos[rIdx]);
       });
     })();
   </script>

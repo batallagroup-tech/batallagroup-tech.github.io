@@ -22,8 +22,8 @@
   --vor: #F43F5E;
   --yavoy: #9C0D38;
   --yavoy-bright: #FF4D6D;
+  --dormido: #8B5CF6;
   --idscan: #38BDF8;
-  --myco: #10B981;
   --danger: #F43F5E;
   --emerald: #10B981;
 
@@ -351,6 +351,7 @@ h1, h2, h3, h4, .font-display {
 .badge-moto { color: var(--moto); border-color: rgba(var(--moto-rgb), 0.4); background: rgba(var(--moto-rgb), 0.1); }
 .badge-rose { color: var(--vor); border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.1); }
 .badge-emerald { color: var(--emerald); border-color: rgba(16, 185, 129, 0.38); background: rgba(16, 185, 129, 0.1); }
+.badge-violet { color: #A78BFA; border-color: rgba(139, 92, 246, 0.42); background: rgba(139, 92, 246, 0.12); }
 .badge-sky { color: var(--idscan); border-color: rgba(56, 189, 248, 0.38); background: rgba(56, 189, 248, 0.1); }
 
 /* ==========================================================================
@@ -575,8 +576,7 @@ h1, h2, h3, h4, .font-display {
 .showcase-stage[data-accent="moto"] { --stage-aura: rgba(245, 158, 11, 0.13); }
 .showcase-stage[data-accent="vor"] { --stage-aura: rgba(244, 63, 94, 0.14); }
 .showcase-stage[data-accent="yavoy"] { --stage-aura: rgba(156, 13, 56, 0.22); }
-.showcase-stage[data-accent="idscan"] { --stage-aura: rgba(56, 189, 248, 0.12); }
-.showcase-stage[data-accent="myco"] { --stage-aura: rgba(16, 185, 129, 0.14); }
+.showcase-stage[data-accent="dormido"] { --stage-aura: rgba(139, 92, 246, 0.16); }
 
 .stage-slide {
   display: none;
@@ -800,23 +800,40 @@ h1, h2, h3, h4, .font-display {
   background: rgba(var(--moto-rgb), 0.14);
   color: var(--moto);
 }
-
-/* VoR Phone UI */
-.vor-screen { background: radial-gradient(circle at 50% 0%, #3B0726 0%, #110612 58%, #09060D 100%); }
-.vor-card-box {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 16px 14px;
-  margin: auto 0;
-  text-align: center;
-  transition: transform 0.22s var(--ease-expo), opacity 0.22s ease;
+.vor-pills .screen-pill.active {
+  border-color: var(--vor);
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--vor);
 }
-.vor-card-box.is-popping { transform: scale(0.95); opacity: 0.65; }
-.vor-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-.vor-action-btn { padding: 10px 6px; border-radius: 10px; border: none; font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: transform 0.16s var(--ease-expo); }
-.vor-action-btn:hover { transform: scale(1.04); }
-.vor-action-btn:active { transform: scale(0.96); }
+.dormido-pills .screen-pill.active {
+  border-color: var(--dormido);
+  background: rgba(139, 92, 246, 0.16);
+  color: #A78BFA;
+}
+
+/* Landscape 16:9 Game Frame (Sigues Dormido) */
+.landscape-bezel {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 9px;
+  background: linear-gradient(145deg, #1F1F26 0%, #0D0D11 60%, #17171D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.landscape-screen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #070910;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-expo);
+}
+.landscape-screen.is-switching {
+  opacity: 0.45;
+  transform: scale(0.985);
+}
 
 /* Ya Voy 3D Trio Phones */
 .trio-phones {
@@ -849,11 +866,14 @@ h1, h2, h3, h4, .font-display {
   border-radius: 21px;
   background: #0B0F19;
   color: #F8FAFC;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  font-size: 11px;
+}
+.trio-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 /* ==========================================================================

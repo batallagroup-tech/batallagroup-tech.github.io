@@ -14,20 +14,17 @@
   const SITE_SEARCH_INDEX = [
     { title: 'Inicio — Batalla Group', cat: 'Empresa', url: '/', keywords: 'batalla group inicio corporativo' },
     { title: 'Sobre la Empresa y Dirección', cat: 'Empresa', url: '/empresa/', keywords: 'empresa vision ramses batalla franco @ramses_batalla ramses_batalla tiktok creador contenido identidad valores' },
-    { title: 'Catálogo de Aplicaciones', cat: 'Aplicaciones', url: '/apps/', keywords: 'apps catalogo aplicaciones productos' },
-    { title: 'MotoFicha', cat: 'Movilidad', url: '/motoficha/', keywords: 'motoficha moto motocicleta mantenimiento aceite gasolina ficha tecnica garaje pruebas' },
+    { title: 'Catálogo de Aplicaciones y Batalla Games', cat: 'Catálogo', url: '/apps/', keywords: 'apps catalogo aplicaciones batalla games productos' },
+    { title: 'MotoFicha', cat: 'Aplicaciones · Movilidad', url: '/motoficha/', keywords: 'motoficha moto motocicleta mantenimiento aceite gasolina ficha tecnica garaje pruebas' },
     { title: 'Simulador de Servicio para Moto', cat: 'MotoFicha', url: '/motoficha/#calc-moto', keywords: 'calculadora mantenimiento moto cambio aceite cadena gasolina' },
-    { title: 'VoR — Verdad o Reto', cat: 'Entretenimiento', url: '/apps/#vor', keywords: 'vor verdad o reto juego fiesta amigos google play' },
-    { title: 'Ya Voy', cat: 'Logística', url: '/apps/#yavoy', keywords: 'ya voy entregas domicilio repartidor negocios restaurantes proximamente' },
-    { title: 'IDScan: Escáner de Tarjetas', cat: 'Productividad', url: '/apps/#idscan', keywords: 'idscan escaner identificaciones tarjetas credenciales proximamente' },
-    { title: 'Myco', cat: 'Comunicación', url: '/apps/#myco', keywords: 'myco mensajeria chat privado proximamente' },
+    { title: 'Ya Voy', cat: 'Aplicaciones · Logística', url: '/apps/#yavoy', keywords: 'ya voy entregas domicilio repartidor negocios restaurantes proximamente' },
+    { title: 'VoR — Verdad o Reto', cat: 'Batalla Games', url: '/apps/#vor', keywords: 'vor verdad o reto juego fiesta amigos google play batalla games' },
+    { title: '¿Sigues Dormido?', cat: 'Batalla Games', url: '/apps/#sigues-dormido', keywords: 'sigues dormido batalla games juego terror horror puzzle pesadilla android proximamente' },
     { title: 'Contacto y Alianzas', cat: 'Contacto', url: '/contacto/', keywords: 'contacto correo alianzas soporte prensa' },
     { title: 'Centro de Soporte y Novedades', cat: 'Soporte', url: '/soporte/', keywords: 'soporte ayuda faq preguntas frecuentes fallo error reporte novedades changelog' },
     { title: 'Sala de Prensa y Media Kit', cat: 'Prensa', url: '/prensa/', keywords: 'prensa media kit logotipo bg paleta colores biografia fundador ramses' },
     { title: 'Política de Privacidad General', cat: 'Legal', url: '/privacidad/', keywords: 'privacidad datos personales' },
     { title: 'Política de Privacidad — MotoFicha', cat: 'Legal', url: '/privacidad/motoficha/', keywords: 'motoficha privacidad respaldo' },
-    { title: 'Política de Privacidad — IDScan', cat: 'Legal', url: '/privacidad/idscan/', keywords: 'idscan privacidad' },
-    { title: 'Política de Privacidad — Myco', cat: 'Legal', url: '/privacidad/myco/', keywords: 'myco privacidad' },
     { title: 'Términos y Condiciones', cat: 'Legal', url: '/terminos/', keywords: 'terminos condiciones uso' }
   ];
 

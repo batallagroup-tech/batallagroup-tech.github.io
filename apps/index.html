@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplicaciones — Batalla Group</title>
-  <meta name="description" content="Explora el catálogo oficial de aplicaciones de Batalla Group: MotoFicha, VoR — Verdad o Reto, Ya Voy, IDScan y Myco." />
+  <title>Aplicaciones y Batalla Games — Batalla Group</title>
+  <meta name="description" content="Explora el catálogo oficial de aplicaciones de Batalla Group (MotoFicha, Ya Voy) y la división de videojuegos Batalla Games (VoR — Verdad o Reto, ¿Sigues Dormido?)." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#050507" />
   <link rel="canonical" href="https://batallagroup-tech.github.io/apps/" />
@@ -67,26 +67,29 @@
 
         <div class="hero-enter hero-enter-3" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
           <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoría">
-            <button type="button" class="filter-tab active" data-app-cat="all">Todas (5)</button>
+            <button type="button" class="filter-tab active" data-app-cat="all">Todos (4)</button>
             <button type="button" class="filter-tab" data-app-cat="movilidad">Movilidad</button>
-            <button type="button" class="filter-tab" data-app-cat="entretenimiento">Entretenimiento</button>
             <button type="button" class="filter-tab" data-app-cat="logistica">Logística</button>
-            <button type="button" class="filter-tab" data-app-cat="privacidad">Productividad y Privacidad</button>
+            <button type="button" class="filter-tab" data-app-cat="games">Batalla Games</button>
           </div>
           <div class="search-inline">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="catalog-search" placeholder="Filtrar aplicaciones..." aria-label="Filtrar aplicaciones" />
+            <input type="search" id="catalog-search" placeholder="Filtrar aplicaciones o juegos..." aria-label="Filtrar aplicaciones o juegos" />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-sm">
+    <section class="section-sm" id="apps-section">
       <div class="container">
-        <div class="grid-3" id="scalable-apps-grid" data-stagger>
+        <div style="margin-bottom:20px;">
+          <h2 class="section-title" style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:6px;">Aplicaciones</h2>
+          <p class="section-lead" style="font-size:.98rem;">Herramientas de movilidad y ecosistemas digitales diseñados para la vida diaria.</p>
+        </div>
+        <div class="grid-2" id="scalable-apps-grid">
 
           <!-- 1. MOTOFICHA -->
-          <article id="motoficha" class="card card-hover app-card-visual reveal" data-cat="movilidad" data-keywords="motoficha moto mantenimiento gasolina ficha tecnica pruebas">
+          <article id="motoficha" class="card card-hover app-card-visual" data-cat="movilidad" data-keywords="motoficha moto mantenimiento gasolina ficha tecnica pruebas">
             <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(245,158,11,0.18), var(--surface-2) 70%);">
               <img src="/assets/img/motoficha-icon.png" alt="MotoFicha" style="width:76px;height:76px;border-radius:18px;box-shadow:var(--shadow-md);" />
             </div>
@@ -103,34 +106,13 @@
             </div>
           </article>
 
-          <!-- 2. VOR -->
-          <article id="vor" class="card card-hover app-card-visual reveal" data-cat="entretenimiento" data-keywords="vor verdad o reto fiesta amigos juego">
-            <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(244,63,94,0.22), #120714 75%);">
-              <div style="text-align:center;color:#FFFFFF;">
-                <div style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;">VoR 🔥</div>
-                <div style="font-size:.76rem;color:#FDA4AF;margin-top:2px;">Verdad o Reto</div>
-              </div>
-            </div>
-            <div class="app-card-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h2 style="font-size:1.25rem;">VoR — Verdad o Reto</h2>
-                <span class="badge badge-rose">Disponible en Google Play</span>
-              </div>
-              <p style="font-size:.9rem;color:var(--text-secondary);">El clásico juego social con modos temáticos para reuniones y fiestas sin conexión.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" data-preview="vor" style="flex:1;">Vista Previa</button>
-                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Google Play ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. YA VOY -->
-          <article id="yavoy" class="card card-hover app-card-visual reveal" data-cat="logistica" data-keywords="ya voy entregas domicilio repartidor negocios comida">
+          <!-- 2. YA VOY -->
+          <article id="yavoy" class="card card-hover app-card-visual" data-cat="logistica" data-keywords="ya voy entregas domicilio repartidor negocios comida">
             <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(156,13,56,0.34), #0E090E 78%);">
-              <div style="display:flex;gap:8px;align-items:center;">
-                <span class="badge" style="background:#1E293B;color:#FFF;border-color:rgba(255,255,255,0.15);">🏪 Negocios</span>
-                <span class="badge" style="background:#9C0D38;color:#FFF;border-color:rgba(255,77,109,0.5);">Ya Voy</span>
-                <span class="badge" style="background:#1E293B;color:#FFF;border-color:rgba(255,255,255,0.15);">🛵 Reparto</span>
+              <div style="display:flex;gap:12px;align-items:center;">
+                <img src="/assets/img/yavoy-restaurante-icon.png" alt="Ya Voy Restaurante" style="width:58px;height:58px;border-radius:14px;box-shadow:var(--shadow-sm);" />
+                <img src="/assets/img/yavoy-icon.png" alt="Ya Voy Usuario" style="width:72px;height:72px;border-radius:18px;box-shadow:var(--shadow-md);" />
+                <img src="/assets/img/yavoy-repartidor-icon.png" alt="Ya Voy Repartidor" style="width:58px;height:58px;border-radius:14px;box-shadow:var(--shadow-sm);" />
               </div>
             </div>
             <div class="app-card-body">
@@ -146,54 +128,63 @@
             </div>
           </article>
 
-          <!-- 4. IDSCAN -->
-          <article id="idscan" class="card card-hover app-card-visual reveal" data-cat="privacidad" data-keywords="idscan escaner credenciales tarjetas identificacion 1:1">
-            <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(56,189,248,0.18), #0B1220 75%);">
-              <div style="background:#FFF;color:#0F172A;padding:10px 18px;border-radius:10px;font-size:.78rem;font-weight:700;box-shadow:var(--shadow-sm);">
-                [ Frente + Reverso · 1:1 ]
-              </div>
-            </div>
-            <div class="app-card-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h2 style="font-size:1.25rem;">IDScan</h2>
-                <span class="badge badge-sky">Próximamente</span>
-              </div>
-              <p style="font-size:.9rem;color:var(--text-secondary);">Digitaliza tarjetas frente y reverso a escala real en tu propio teléfono sin subir copias.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" data-preview="idscan" style="flex:1;">Vista Previa</button>
-                <a href="/privacidad/idscan/" class="btn btn-ghost btn-sm">Privacidad</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. MYCO -->
-          <article id="myco" class="card card-hover app-card-visual reveal" data-cat="privacidad" data-keywords="myco mensajeria chat privado cifrado">
-            <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(16,185,129,0.22), #06130E 78%);">
-              <div style="text-align:center;">
-                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:#ECFDF5;">Myco</div>
-                <div style="font-size:.75rem;color:#34D399;">🔒 Mensajería Privada</div>
-              </div>
-            </div>
-            <div class="app-card-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h2 style="font-size:1.25rem;">Myco</h2>
-                <span class="badge badge-emerald">Próximamente</span>
-              </div>
-              <p style="font-size:.9rem;color:var(--text-secondary);">Comunicación privada cifrada sin cuentas centrales ni registro telefónico obligatorio.</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" data-preview="myco" style="flex:1;">Vista Previa</button>
-                <a href="/privacidad/myco/" class="btn btn-ghost btn-sm">Privacidad</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <div id="catalog-empty" style="display:none;text-align:center;padding:48px 20px;color:var(--text-secondary);">
-          No encontramos aplicaciones que coincidan con tu búsqueda.
         </div>
       </div>
     </section>
+
+    <section class="section-sm section-rule" id="batalla-games">
+      <div class="container">
+        <div style="margin-bottom:20px;">
+          <h2 class="section-title" style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:6px;">Batalla Games</h2>
+          <p class="section-lead" style="font-size:.98rem;">Nuestra división de videojuegos para móvil: títulos sociales y puzzle-horror hechos en casa.</p>
+        </div>
+        <div class="grid-2" id="batalla-games-grid">
+
+          <!-- 1. VOR -->
+          <article id="vor" class="card card-hover app-card-visual" data-cat="games" data-keywords="vor verdad o reto fiesta amigos juego batalla games">
+            <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(244,63,94,0.22), #120714 75%);">
+              <img src="/assets/img/vor-icon.png" alt="VoR — Verdad o Reto" style="width:76px;height:76px;border-radius:18px;box-shadow:var(--shadow-md);" />
+            </div>
+            <div class="app-card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <h2 style="font-size:1.25rem;">VoR — Verdad o Reto</h2>
+                <span class="badge badge-rose">Disponible en Google Play</span>
+              </div>
+              <p style="font-size:.9rem;color:var(--text-secondary);">El clásico juego social con 13 modos temáticos y más de 3,600 retos y verdades sin conexión.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-preview="vor" style="flex:1;">Vista Previa</button>
+                <a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Google Play ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. SIGUES DORMIDO -->
+          <article id="sigues-dormido" class="card card-hover app-card-visual" data-cat="games" data-keywords="sigues dormido batalla games juego terror horror puzzle pesadilla android proximamente">
+            <div class="app-card-banner" style="background:radial-gradient(circle at 50% 0%, rgba(139,92,246,0.24), #080A14 76%);">
+              <img src="/assets/img/sigues-dormido-icon.png" alt="¿Sigues Dormido?" style="width:76px;height:76px;border-radius:18px;box-shadow:var(--shadow-md);" />
+            </div>
+            <div class="app-card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <h2 style="font-size:1.25rem;">¿Sigues Dormido?</h2>
+                <span class="badge badge-violet">Próximamente · Android</span>
+              </div>
+              <p style="font-size:.9rem;color:var(--text-secondary);">Puzzle-horror sobre despertar de un bucle de pesadillas. Detecta anomalías y sobrevive hasta el amanecer.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-preview="siguesdormido" style="flex:1;">Vista Previa</button>
+                <button type="button" class="btn btn-primary btn-sm" data-notify="¿Sigues Dormido? — Batalla Games">Notificarme</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div id="catalog-empty" style="display:none;text-align:center;padding:48px 20px;color:var(--text-secondary);">
+        No encontramos productos que coincidan con tu búsqueda.
+      </div>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="app-preview-modal" role="dialog" aria-modal="true" aria-labelledby="pv-title">
@@ -236,20 +227,30 @@
     (function () {
       const catTabs = document.querySelectorAll('[data-app-cat]');
       const searchEl = document.getElementById('catalog-search');
-      const cards = document.querySelectorAll('#scalable-apps-grid [data-cat]');
+      const appsSection = document.getElementById('apps-section');
+      const gamesSection = document.getElementById('batalla-games');
+      const cards = document.querySelectorAll('[data-cat]');
       const emptyEl = document.getElementById('catalog-empty');
       let curCat = 'all';
 
       function filterGrid() {
         const q = window.BatallaSite.normalizeText(searchEl.value.trim());
         let vis = 0;
+        let visApps = 0;
+        let visGames = 0;
         cards.forEach(c => {
           const matchCat = q.length > 0 ? true : (curCat === 'all' || c.getAttribute('data-cat') === curCat);
           const matchQ = !q || window.BatallaSite.normalizeText(c.textContent + ' ' + c.getAttribute('data-keywords')).includes(q);
           const show = matchCat && matchQ;
           c.style.display = show ? 'flex' : 'none';
-          if (show) vis++;
+          if (show) {
+            vis++;
+            if (c.closest('#batalla-games')) visGames++;
+            else visApps++;
+          }
         });
+        if (appsSection) appsSection.style.display = visApps > 0 ? 'block' : 'none';
+        if (gamesSection) gamesSection.style.display = visGames > 0 ? 'block' : 'none';
         emptyEl.style.display = vis === 0 ? 'block' : 'none';
       }
 
@@ -262,11 +263,18 @@
 
       const PREVIEWS = {
         vor: {
-          badge: 'Disponible en Google Play',
+          badge: 'Batalla Games · Google Play',
           title: 'VoR — Verdad o Reto',
-          desc: 'Cientos de retos y verdades originales con distintos modos para romper el hielo en reuniones sin registros obligatorios ni anuncios invasivos.',
-          extra: '<div class="result-box"><strong>Modos incluidos:</strong> Familiar · Amigos · Fiesta Picante · Parejas</div>',
+          desc: 'Más de 3,600 retos y verdades originales con 13 modos por intensidad para romper el hielo en reuniones sin registros obligatorios ni conexión.',
+          extra: '<div class="result-box"><strong>Modos incluidos:</strong> Amigos · Fiesta · Romance · Picante · Parejas · Icebreaker · 18+ y más</div>',
           actions: '<a href="https://play.google.com/store/apps/details?id=com.batallagroup.vor" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Descargar en Google Play ↗</a>'
+        },
+        siguesdormido: {
+          badge: 'Batalla Games · Próximamente',
+          title: '¿Sigues Dormido?',
+          desc: 'Puzzle-horror en primera persona sobre despertar de un bucle de pesadillas. Observa anomalías en tu entorno, administra la luz y conserva tu lucidez hasta las 6:00 AM.',
+          extra: '<div class="result-box"><strong>Género:</strong> Puzzle-Horror · Vigilancia nocturna e inspección de anomalías para Android</div>',
+          actions: '<button type="button" class="btn btn-primary btn-sm" id="pv-notify-dormido">Notificarme al lanzar</button>'
         },
         yavoy: {
           badge: 'Próximamente · 3 Apps',
@@ -274,20 +282,6 @@
           desc: 'Plataforma completa formada por tres aplicaciones conectadas para impulsar entregas y comercio regional.',
           extra: '<div style="display:flex;flex-direction:column;gap:8px;"><div class="result-box"><strong>1. Ya Voy Usuario:</strong> Explora negocios locales, arma tu pedido y sigue la entrega.</div><div class="result-box"><strong>2. Ya Voy Repartidor:</strong> Acepta envíos cercanos con control transparente de ganancias.</div><div class="result-box"><strong>3. Ya Voy Negocios:</strong> Administra tu menú, horarios y pedidos al instante.</div></div>',
           actions: '<button type="button" class="btn btn-primary btn-sm" id="pv-notify-yavoy">Notificarme al lanzar</button><a href="/terminos/" class="btn btn-ghost btn-sm">Términos</a>'
-        },
-        idscan: {
-          badge: 'Próximamente',
-          title: 'IDScan: Escáner de Tarjetas',
-          desc: 'Captura frente y reverso de identificaciones en escala real listas para guardar o imprimir, manteniendo tus imágenes únicamente en tu dispositivo.',
-          extra: '<div class="result-box">Procesamiento 100% local · Sin cuentas ni subida de fotos personales.</div>',
-          actions: '<button type="button" class="btn btn-primary btn-sm" id="pv-notify-idscan">Notificarme al lanzar</button><a href="/privacidad/idscan/" class="btn btn-ghost btn-sm">Privacidad IDScan</a>'
-        },
-        myco: {
-          badge: 'Próximamente',
-          title: 'Myco — Mensajería Privada',
-          desc: 'Mensajería privada de extremo a extremo pensada para conversar sin exponer tu número telefónico ni depender de servidores centrales.',
-          extra: '<div class="result-box">Mensajes cifrados · Comunicación directa de proximidad y descentralizada.</div>',
-          actions: '<button type="button" class="btn btn-primary btn-sm" id="pv-notify-myco">Notificarme al lanzar</button><a href="/privacidad/myco/" class="btn btn-ghost btn-sm">Privacidad Myco</a>'
         }
       };
 
@@ -306,10 +300,8 @@
 
         const ny = document.getElementById('pv-notify-yavoy');
         if (ny) ny.addEventListener('click', () => { modal.classList.remove('open'); window.BatallaSite.openNotifyModal('Ya Voy'); });
-        const ni = document.getElementById('pv-notify-idscan');
-        if (ni) ni.addEventListener('click', () => { modal.classList.remove('open'); window.BatallaSite.openNotifyModal('IDScan'); });
-        const nm = document.getElementById('pv-notify-myco');
-        if (nm) nm.addEventListener('click', () => { modal.classList.remove('open'); window.BatallaSite.openNotifyModal('Myco'); });
+        const nd = document.getElementById('pv-notify-dormido');
+        if (nd) nd.addEventListener('click', () => { modal.classList.remove('open'); window.BatallaSite.openNotifyModal('¿Sigues Dormido? — Batalla Games'); });
       });
 
       document.getElementById('pv-close').addEventListener('click', () => modal.classList.remove('open'));
